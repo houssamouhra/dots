@@ -207,7 +207,6 @@ install_pacman \
   pacman-contrib \
   base-devel \
   zsh \
-  foot \
   tmux \
   zoxide \
   bat \

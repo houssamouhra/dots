@@ -1,0 +1,80 @@
+#!/bin/sh
+
+set -eu
+
+SCREENSHOT_DIR="${HOME}/Pictures/Screenshots"
+mkdir -p "$SCREENSHOT_DIR"
+
+timestamp() {
+    date +%Y%m%d_%H%M%S
+}
+
+notify() {
+    # $1 = title, $2 = body, $3 = optional icon
+    if [ -n "${3:-}" ] && [ -f "$3" ]; then
+        notify-send -i "$3" "$1" "$2"
+    else
+        notify-send "$1" "$2"
+    fi
+}
+
+# Print the geometry (WxH+X+Y) of the monitor under the mouse pointer
+monitor_geometry() {
+    eval "$(xdotool getmouselocation --shell)"
+    xrandr --listmonitors | awk -v mx="$X" -v my="$Y" '
+        NR > 1 {
+            g = $3
+            gsub(/\/[0-9]+/, "", g)      # strip physical sizes
+            gsub(/x/, " ", g)
+            gsub(/\+/, " ", g)
+            gsub(/-/, " -", g)
+            split(g, a, " ")             # a[1]=w a[2]=h a[3]=x a[4]=y
+            if (mx >= a[3] && mx < a[3] + a[1] && my >= a[4] && my < a[4] + a[2]) {
+                printf "%dx%d%+d%+d\n", a[1], a[2], a[3], a[4]
+                exit
+            }
+        }'
+}
+
+case "${1:-}" in
+    # Region -> clipboard
+    region)
+        tmp="$(mktemp)"
+        if maim -s "$tmp" 2>/dev/null &&
+           xclip -selection clipboard -t image/png -i "$tmp"; then
+            notify "Screenshot" "Region copied to clipboard"
+        else
+            notify "Screenshot" "Region selection cancelled"
+        fi
+        rm -f "$tmp"
+        ;;
+
+    # Active window -> file
+    window)
+        file="$SCREENSHOT_DIR/$(timestamp).png"
+        win="$(xdotool getactivewindow 2>/dev/null || true)"
+
+        if [ -n "$win" ] && maim -i "$win" "$file"; then
+            notify "Screenshot" "Window saved" "$file"
+        else
+            notify "Screenshot" "Failed to capture window"
+        fi
+        ;;
+
+    # Current monitor -> file
+    output | monitor)
+        file="$SCREENSHOT_DIR/$(timestamp).png"
+        geom="$(monitor_geometry || true)"
+
+        if [ -n "$geom" ] && maim -g "$geom" "$file"; then
+            notify "Screenshot" "Monitor saved" "$file"
+        else
+            notify "Screenshot" "Failed to capture monitor"
+        fi
+        ;;
+
+    *)
+        echo "Usage: $0 {region|window|output}" >&2
+        exit 1
+        ;;
+esac

@@ -33,21 +33,6 @@ z() {
 	z "$@"
 }
  
-# ── yazi ──────────────────────────────────────────────────────────────────────
-# open yazi either at the given directory
-# or at the one zoxide suggests
-y() {
-	if [[ -n $1 ]]; then
-		if [ -d "$1" ]; then
-			yazi "$1"
-		else
-			yazi "$(zoxide query "$1")"
-		fi
-	else
-		yazi
-	fi
-}
-
 # ── fnm (Node version manager) ────────────────────────────────────────────────
 # fnm lazy load
 _fnm_lazy_load() {

@@ -247,19 +247,18 @@ install_pacman \
   ffmpeg \
   yt-dlp \
   mpv \
-  imv \
+  nsxiv \
   cava \
   mpd \
   mpc \
   playerctl \
-  rmpc \
+  ncmpcpp \
   elogind-openrc \
   connman-openrc \
   wpa_supplicant-openrc \
   adwaita-icon-theme \
   brightnessctl \
-  yazi \
-  python-sh \
+  lf \
   zathura \
   zathura-pdf-mupdf \
   ttf-cascadia-code \

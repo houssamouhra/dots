@@ -2,3 +2,4 @@
 .config/tmux/plugins
 .config/atac/atac.log
 .config/atac/*.json
+.config/ncmpcpp/error.log

@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# statusbar scripts path
+# scripts path
 export PATH="$HOME/.local/bin:$HOME/.local/bin/statusbar:$PATH"
 export GTK_THEME=Adwaita:dark
 export XCURSOR_THEME=Bibata-Modern-Classic

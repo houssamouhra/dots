@@ -1,0 +1,137 @@
+#!/bin/sh
+
+# A UI for detecting and selecting all displays. Probes xrandr for connected
+# displays and lets user select one to use. User may also select "manual
+# selection" which opens arandr.
+
+best_mode() {
+        # Keep the preferred resolution (or the first listed mode if none is marked).
+        printf '%s\n' "$display_info" | LC_ALL=C awk -v output="$1" '
+                /^[^[:space:]]/ {
+                        if (connected) exit
+                        connected = ($1 == output && $2 == "connected")
+                }
+                connected && /^[[:space:]]/ {
+                        fastest = 0
+                        preferred = 0
+                        for (i = 2; i <= NF; i++) {
+                                rate = $i
+                                if (rate ~ /\+/) preferred = 1
+                                sub(/[*+]+$/, "", rate)
+                                if (rate + 0 > fastest + 0) fastest = rate
+                        }
+                        if (!fastest) next
+                        if (!mode || preferred) {
+                                mode = $1
+                                refresh = fastest
+                        }
+                        if (preferred) exit
+                }
+                END {
+                        if (!mode) exit 1
+                        print mode, refresh
+                }
+        '
+}
+
+twoscreen() { # If multi-monitor is selected and there are two screens.
+
+        mirror=$(printf "no\\nyes" | dmenu -i -p "Mirror displays?") || return
+        # Mirror displays using native resolution of external display and a scaled
+        # version for the internal display
+        if [ "$mirror" = "yes" ]; then
+                external=$(echo "$screens" | dmenu -i -p "Optimize resolution for:") || return
+                internal=$(echo "$screens" | grep -Fvx -- "$external")
+
+                external_mode=$(best_mode "$external") || return
+                internal_mode=$(best_mode "$internal") || return
+                res_external=${external_mode% *}
+                res_internal=${internal_mode% *}
+
+                res_ext_x=$(echo "$res_external" | sed 's/x.*//')
+                res_ext_y=$(echo "$res_external" | sed 's/.*x//')
+                res_int_x=$(echo "$res_internal" | sed 's/x.*//')
+                res_int_y=$(echo "$res_internal" | sed 's/.*x//')
+
+                scale_x=$(echo "$res_ext_x / $res_int_x" | bc -l)
+                scale_y=$(echo "$res_ext_y / $res_int_y" | bc -l)
+
+                xrandr --output "$external" --mode "$res_external" --rate "${external_mode##* }" --scale 1.0x1.0 \
+                        --output "$internal" --mode "$res_internal" --rate "${internal_mode##* }" --same-as "$external" \
+                        --scale "$scale_x"x"$scale_y"
+        else
+                primary=$(echo "$screens" | dmenu -i -p "Select primary display:") || return
+                secondary=$(echo "$screens" | grep -Fvx -- "$primary")
+                direction=$(printf "left\\nright" | dmenu -i -p "What side of $primary should $secondary be on?") || return
+                primary_mode=$(best_mode "$primary") || return
+                secondary_mode=$(best_mode "$secondary") || return
+                xrandr --output "$primary" --primary --mode "${primary_mode% *}" --rate "${primary_mode##* }" --scale 1.0x1.0 \
+                        --output "$secondary" --"$direction"-of "$primary" --mode "${secondary_mode% *}" --rate "${secondary_mode##* }" --scale 1.0x1.0
+        fi
+}
+
+morescreen() { # If multi-monitor is selected and there are more than two screens.
+        primary=$(echo "$screens" | dmenu -i -p "Select primary display:") || return
+        secondary=$(echo "$screens" | grep -Fvx -- "$primary" | dmenu -i -p "Select secondary display:") || return
+        direction=$(printf "left\\nright" | dmenu -i -p "What side of $primary should $secondary be on?") || return
+        tertiary=$(echo "$screens" | grep -Fvx -e "$primary" -e "$secondary" | dmenu -i -p "Select third display:") || return
+        primary_mode=$(best_mode "$primary") || return
+        secondary_mode=$(best_mode "$secondary") || return
+        tertiary_mode=$(best_mode "$tertiary") || return
+        opposite=$(printf "left\\nright" | grep -Fvx -- "$direction")
+        xrandr --output "$primary" --primary --mode "${primary_mode% *}" --rate "${primary_mode##* }" \
+                --output "$secondary" --"$direction"-of "$primary" --mode "${secondary_mode% *}" --rate "${secondary_mode##* }" \
+                --output "$tertiary" --"$opposite"-of "$primary" --mode "${tertiary_mode% *}" --rate "${tertiary_mode##* }"
+}
+
+multimon() { # Multi-monitor handler.
+        case "$(echo "$screens" | wc -l)" in
+        2) twoscreen ;;
+        *) morescreen ;;
+        esac
+}
+
+onescreen() { # If only one output available or chosen.
+        selected=$1
+        selected_mode=$(best_mode "$selected") || return
+        set -- --output "$selected" --primary --mode "${selected_mode% *}" --rate "${selected_mode##* }" --scale 1.0x1.0
+        for output in $outputs; do
+                [ "$output" = "$selected" ] || set -- "$@" --output "$output" --off
+        done
+        xrandr "$@"
+}
+
+postrun() { # Stuff to run to clean up.
+        {
+                killall dunst
+                setsid -f dunst
+        } >/dev/null 2>&1 # Restart dunst to ensure proper location on screen
+}
+
+# Query once so each selection uses the same list of outputs and modes.
+display_info=$(LC_ALL=C xrandr -q) || exit 1
+outputs=$(printf '%s\n' "$display_info" | awk '/^[^[:space:]]/ && ($2 == "connected" || $2 == "disconnected") {print $1}')
+screens=$(printf '%s\n' "$display_info" | awk '/^[^[:space:]]/ && $2 == "connected" {print $1}')
+[ -n "$screens" ] || exit 1
+
+# If there's only one screen
+[ "$(echo "$screens" | wc -l)" -lt 2 ] &&
+        {
+                onescreen "$screens" || exit 1
+                postrun
+                notify-send "💻 Only one screen detected." "Using it in its optimal settings..."
+                exit
+        }
+
+# Get user choice including multi-monitor and manual selection:
+chosen=$(printf "%s\\nmulti-monitor\\nmanual selection" "$screens" | dmenu -i -p "Select display arangement:") || exit
+case "$chosen" in
+"manual selection")
+        arandr
+        exit
+        ;;
+"multi-monitor") multimon || exit ;;
+*) onescreen "$chosen" || exit ;;
+esac
+
+postrun

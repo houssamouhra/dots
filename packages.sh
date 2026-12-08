@@ -350,6 +350,7 @@ install_aur \
   lazysql \
   mycli \
   xsct \
+  nb \
   i3lock-color \
   maplemono-nf \
   dislocker-mbedtls3

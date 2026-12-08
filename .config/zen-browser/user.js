@@ -15,7 +15,6 @@
  *  4. beacon/pings disabled        5. fingerprintingProtection
  ******************************************************************************/
 
-
 /*** STARTUP ******************************************************************/
 
 // 0 = blank page, 1 = homepage, 3 = restore previous session.
@@ -31,7 +30,6 @@ user_pref("browser.startup.homepage", "about:blank");
 // prefs unnecessary (a few are still listed below as harmless safeguards).
 user_pref("browser.newtabpage.enabled", false);
 
-
 /*** TRACKING PROTECTION ******************************************************/
 
 // "strict" ETP: blocks trackers, fingerprinters, cryptominers, cross-site
@@ -43,6 +41,8 @@ user_pref("browser.contentblocking.category", "strict");
 
 // Stops Mozilla's "UI Tour" pages from being able to control the browser UI.
 user_pref("browser.uitour.enabled", false);
+
+user_pref("browser.urlbar.suggest.history", true);
 
 // Sends the "Global Privacy Control" header (a legally recognised
 // "do not sell/share my data" signal in some regions).
@@ -65,7 +65,6 @@ user_pref("privacy.resistFingerprinting", true);
 // If you enable RFP, don't also set "privacy.resistFingerprinting.block_mozAddonManager":
 // it stops addons.mozilla.org from installing extensions via its install buttons.
 
-
 /*** CERTIFICATES / OCSP ******************************************************/
 
 // Turns off OCSP (the browser asking the CA "is this cert revoked?" for every
@@ -79,7 +78,6 @@ user_pref("security.csp.reporting.enabled", false);
 
 // [DEFAULT-OFF] Don't offer to save passwords at all (use a dedicated manager).
 // user_pref("signon.rememberSignons", false);
-
 
 /*** SSL / TLS ****************************************************************/
 
@@ -104,7 +102,6 @@ user_pref("browser.xul.error_pages.expert_bad_cert", true);
 // a replay-attack risk.
 user_pref("security.tls.enable_0rtt_data", false);
 
-
 /*** DISK AVOIDANCE ***********************************************************/
 
 // Don't cache web content on disk (nothing left behind after you delete history).
@@ -126,7 +123,6 @@ user_pref("browser.sessionstore.interval", 60000);
 // [DEFAULT-OFF] 2 = never store session data for HTTPS sites (hurts restore).
 // user_pref("browser.sessionstore.privacy_level", 2);
 
-
 /*** SHUTDOWN & SANITIZING ****************************************************/
 
 // Enables the "Use custom settings for history" mode in Settings so the
@@ -142,7 +138,6 @@ user_pref("privacy.history.custom", true);
 
 // Private windows are fully reset when the last one closes.
 user_pref("browser.privatebrowsing.resetPBM.enabled", true);
-
 
 /*** SPECULATIVE LOADING & NETWORK ********************************************/
 // Speculative loading = the browser guessing where you'll go and connecting
@@ -180,7 +175,6 @@ user_pref("captivedetect.canonicalURL", "");
 // with fallback, 3 = DoH only. Set a provider in Settings > Privacy first.
 // user_pref("network.trr.mode", 2);
 
-
 /*** SEARCH / URL BAR *********************************************************/
 
 // Allows choosing a different search engine for private windows in Settings.
@@ -212,16 +206,16 @@ user_pref("signon.prefillForms", false);
 user_pref("keyword.enabled", true);
 
 // Turn off the URL bar "suggestion" features that talk to Mozilla/partners:
-user_pref("browser.urlbar.addons.featureGate", false);          // addon suggestions
-user_pref("browser.urlbar.amp.featureGate", false);             // sponsored (AMP) results
-user_pref("browser.urlbar.importantDates.featureGate", false);  // holiday/date cards
-user_pref("browser.urlbar.market.featureGate", false);          // stock/market cards
-user_pref("browser.urlbar.mdn.featureGate", false);             // MDN doc suggestions
-user_pref("browser.urlbar.weather.featureGate", false);         // weather suggestions
-user_pref("browser.urlbar.wikipedia.featureGate", false);       // Wikipedia suggestions
-user_pref("browser.urlbar.yelp.featureGate", false);            // Yelp suggestions
-user_pref("browser.urlbar.yelpRealtime.featureGate", false);    // Yelp realtime
-user_pref("browser.urlbar.trending.featureGate", false);        // trending searches
+user_pref("browser.urlbar.addons.featureGate", false); // addon suggestions
+user_pref("browser.urlbar.amp.featureGate", false); // sponsored (AMP) results
+user_pref("browser.urlbar.importantDates.featureGate", false); // holiday/date cards
+user_pref("browser.urlbar.market.featureGate", false); // stock/market cards
+user_pref("browser.urlbar.mdn.featureGate", false); // MDN doc suggestions
+user_pref("browser.urlbar.weather.featureGate", false); // weather suggestions
+user_pref("browser.urlbar.wikipedia.featureGate", false); // Wikipedia suggestions
+user_pref("browser.urlbar.yelp.featureGate", false); // Yelp suggestions
+user_pref("browser.urlbar.yelpRealtime.featureGate", false); // Yelp realtime
+user_pref("browser.urlbar.trending.featureGate", false); // trending searches
 user_pref("browser.urlbar.suggest.quicksuggest.nonsponsored", false);
 user_pref("browser.urlbar.suggest.quicksuggest.sponsored", false);
 
@@ -234,7 +228,6 @@ user_pref("browser.urlbar.showSearchTerms.enabled", false);
 
 // Don't pre-connect to the highlighted URL bar result.
 user_pref("browser.urlbar.speculativeConnect.enabled", false);
-
 
 /*** DOWNLOADS ****************************************************************/
 
@@ -259,7 +252,6 @@ user_pref("browser.download.start_downloads_in_tmp_dir", true);
 // Delete temp files created when opening a download with an external app.
 user_pref("browser.helperApps.deleteTempFileOnExit", true);
 
-
 /*** HTTPS-ONLY MODE **********************************************************/
 
 // Upgrade every connection to HTTPS and show a warning page if a site only
@@ -273,7 +265,6 @@ user_pref("dom.security.https_only_mode_error_page_user_suggestions", true);
 // (it would leak a plain-HTTP request to the site).
 user_pref("dom.security.https_only_mode_send_http_background_request", false);
 
-
 /*** WINDOWS, LINKS & MISC BEHAVIOUR ******************************************/
 
 // Open links that sites want in a new window as a new TAB instead (3 = tab).
@@ -286,7 +277,6 @@ user_pref("dom.disable_window_move_resize", true);
 
 // Disable remote debugging of the browser (keeps the debug port closed).
 user_pref("devtools.debugger.remote-enabled", false);
-
 
 /*** PASSWORDS & INPUT ********************************************************/
 
@@ -304,7 +294,6 @@ user_pref("editor.truncate_user_pastes", false);
 // [TRADEOFF] A few sites (some CDNs/login flows) break without a full referer.
 user_pref("network.http.referer.XOriginTrimmingPolicy", 2);
 
-
 /*** EXTENSIONS ***************************************************************/
 
 // Which locations extensions may be loaded from: 1 profile + 4 app = 5.
@@ -319,13 +308,11 @@ user_pref("extensions.getAddons.showPane", false);
 user_pref("extensions.htmlaboutaddons.recommendations.enabled", false);
 user_pref("browser.discovery.enabled", false);
 
-
 /*** CONTAINERS ***************************************************************/
 
 // Enable Multi-Account Containers (separate cookie jars per container/tab).
 user_pref("privacy.userContext.enabled", true);
 user_pref("privacy.userContext.ui.enabled", true);
-
 
 /*** VARIOUS HARDENING ********************************************************/
 
@@ -350,7 +337,6 @@ user_pref("media.peerconnection.ice.default_address_only", true);
 // If you use a proxy, only use it for WebRTC (don't bypass it).
 user_pref("media.peerconnection.ice.proxy_only_if_behind_proxy", true);
 
-
 /*** PERMISSIONS **************************************************************/
 // 0 = ask, 1 = allow, 2 = block
 
@@ -366,7 +352,6 @@ user_pref("geo.provider.use_geoclue", false);
 // Don't fetch Mozilla's default-permissions list from the network.
 user_pref("permissions.manager.defaultsUrl", "");
 
-
 /*** MOZILLA: ACCOUNTS, UPDATES, UI NOISE *************************************/
 
 // Disables Firefox Accounts and therefore Firefox Sync.
@@ -381,8 +366,14 @@ user_pref("browser.shell.checkDefaultBrowser", false);
 
 // Hide "recommended features/extensions" popups from Mozilla's messaging system.
 // (Safeguards: these have little effect while the new tab page is disabled.)
-user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons", false);
-user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features", false);
+user_pref(
+  "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons",
+  false,
+);
+user_pref(
+  "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features",
+  false,
+);
 
 // Hide the "More from Mozilla" section in Settings.
 user_pref("browser.preferences.moreFromMozilla", false);
@@ -399,7 +390,6 @@ user_pref("browser.aboutwelcome.enabled", false);
 // Enable the Profiles feature (profile switcher UI).
 user_pref("browser.profiles.enabled", true);
 
-
 /*** TELEMETRY & DATA COLLECTION **********************************************/
 // Everything below stops usage data, health reports and crash info from
 // being sent to Mozilla.
@@ -409,13 +399,13 @@ user_pref("datareporting.healthreport.uploadEnabled", false);
 user_pref("datareporting.usage.uploadEnabled", false);
 user_pref("toolkit.telemetry.unified", false);
 user_pref("toolkit.telemetry.enabled", false);
-user_pref("toolkit.telemetry.server", "data:,");   // points the telemetry server at nothing
+user_pref("toolkit.telemetry.server", "data:,"); // points the telemetry server at nothing
 user_pref("toolkit.telemetry.archive.enabled", false);
 user_pref("toolkit.telemetry.newProfilePing.enabled", false);
 user_pref("toolkit.telemetry.shutdownPingSender.enabled", false);
 user_pref("toolkit.telemetry.firstShutdownPing.enabled", false);
 user_pref("toolkit.telemetry.updatePing.enabled", false);
-user_pref("toolkit.telemetry.bhrPing.enabled", false);   // "background hang reporter"
+user_pref("toolkit.telemetry.bhrPing.enabled", false); // "background hang reporter"
 user_pref("toolkit.telemetry.coverage.opt-out", true);
 user_pref("toolkit.coverage.opt-out", true);
 user_pref("toolkit.coverage.endpoint.base", "");
@@ -432,7 +422,6 @@ user_pref("app.normandy.api_url", "");
 user_pref("breakpad.reportURL", "");
 user_pref("browser.tabs.crashReporting.sendReport", false);
 
-
 /*** AI FEATURES **************************************************************/
 
 // Master switch for local/remote ML features.
@@ -448,7 +437,6 @@ user_pref("browser.tabs.groups.smart.enabled", false);
 user_pref("browser.ml.linkPreview.enabled", false);
 // Global control: block all AI features by default.
 user_pref("browser.ai.control.default", "blocked");
-
 
 /*** UI / BEHAVIOUR ***********************************************************/
 
@@ -493,7 +481,6 @@ user_pref("layout.css.prefers-color-scheme.content-override", 0);
 // [LINUX] Let the browser pick up the GTK dark theme.
 user_pref("widget.content.allow-gtk-dark-theme", true);
 
-
 /*** SMOOTH SCROLLING *********************************************************/
 // Tuned for a "touchpad-like" feel with a mouse wheel. Revert any line to
 // default by deleting it and resetting it in about:config.
@@ -518,10 +505,9 @@ user_pref("general.smoothScroll.stopDecelerationWeighting", "0.6");
 // "MSD" spring physics model for scrolling (the numbers below are its tuning).
 user_pref("general.smoothScroll.msdPhysics.enabled", true);
 user_pref("general.smoothScroll.msdPhysics.continuousMotionMaxDeltaMS", 12);
-user_pref("general.smoothScroll.msdPhysics.motionBeginSpringConstant", 600);   // initial acceleration
-user_pref("general.smoothScroll.msdPhysics.regularSpringConstant", 650);       // steady-state stiffness
+user_pref("general.smoothScroll.msdPhysics.motionBeginSpringConstant", 600); // initial acceleration
+user_pref("general.smoothScroll.msdPhysics.regularSpringConstant", 650); // steady-state stiffness
 user_pref("general.smoothScroll.msdPhysics.slowdownMinDeltaMS", 25);
-
 
 /*** GRAPHICS & VIDEO ACCELERATION [LINUX / X11] ******************************/
 

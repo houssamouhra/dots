@@ -24,18 +24,35 @@ plugin-path() {
     # Clone on first use
     if [[ ! -d $dir ]]; then
         mkdir -p "$ZSH_PLUGIN_DIR" || return 1
+
+        # Private temp dir next to the destination (same filesystem, so the
+        # final rename is atomic). The leading dot keeps it out of the
+        # update-plugins glob.
+        local tmp
+        tmp=$(mktemp -d "$ZSH_PLUGIN_DIR/.$repo.XXXXXX") || return 1
+
         print -u2 -P "→ $label %F{cyan}installing...%f"
 
         # GIT_TERMINAL_PROMPT=0: a typo'd repo fails instead of asking for credentials
-        if ! GIT_TERMINAL_PROMPT=0 git clone --depth=1 --quiet \
-            "https://github.com/$owner/$repo" "$dir"; then
-            rm -rf "$dir"
+        if GIT_TERMINAL_PROMPT=0 git clone --depth=1 --quiet \
+            "https://github.com/$owner/$repo" "$tmp"; then
+            # Publish atomically. -T renames onto $dir instead of moving into it,
+            # and fails if another shell already installed a non-empty $dir.
+            command mv -T "$tmp" "$dir" 2>/dev/null
+        fi
+
+        # Only ever remove our own temp dir (a no-op if the mv succeeded)
+        rm -rf -- "$tmp"
+
+        # Success if $dir exists, whether we or another shell put it there
+        if [[ -d $dir ]]; then
+            print -u2 -P "→ $label %F{green}✓ installed%f"
+        else
             print -u2 -P "→ $label %F{red}✗ clone failed%f"
             return 1
         fi
-
-        print -u2 -P "→ $label %F{green}✓ installed%f"
     fi
+
 
     # Prefer the conventional entry points
     local entry

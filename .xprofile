@@ -12,7 +12,6 @@ if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
 fi
 
 # Display / Hardware
-autorandr --change
 xset -b            # disable beep
 xset r rate 200 35 # keyboard repeat rate
 xsct 5000          # color temperature

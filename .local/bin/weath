@@ -1,0 +1,84 @@
+#!/bin/sh
+
+# Terminal weather and forecast via wttr.in.
+# Usage: weather [options] [location]
+
+weather() (
+	cyan='' yellow='' reset=''
+	if [ -t 1 ]; then
+		cyan=$(printf '\033[36m')
+		yellow=$(printf '\033[33m')
+		reset=$(printf '\033[0m')
+	fi
+
+	case ${1-} in
+	help | -h | --help)
+		printf '%s\n' \
+			"${cyan}☁️  weather${reset} · Terminal weather and forecast" \
+			"Usage: ${yellow}weather [options] [location]${reset}" \
+			'' \
+			'Options' \
+			"  ${yellow}-s, --short${reset}     Temperature and conditions on one line" \
+			"  ${yellow}-o, --oneline${reset}   Temperature, wind, and humidity on one line" \
+			"  ${yellow}-f, --forecast${reset}  Detailed visual forecast" \
+			"  ${yellow}-m, --moon${reset}      Show the current moon phase" \
+			'' \
+			'Examples' \
+			'  weather London' \
+			'  weather -o New York' \
+			'  weather -f             (forecast for your IP address)'
+		return 0
+		;;
+	esac
+
+	format='' location='' separator=''
+	moon=0
+	for arg in "$@"; do
+		case $arg in
+		-s | --short) format='?format=3' ;;
+		-o | --oneline) format='?format=4' ;;
+		-f | --forecast) format='?format=v2' ;;
+		-m | --moon) moon=1 ;;
+		-*)
+			red='' error_yellow='' error_reset=''
+			if [ -t 2 ]; then
+				red=$(printf '\033[31m')
+				error_yellow=$(printf '\033[33m')
+				error_reset=$(printf '\033[0m')
+			fi
+			printf '%s❌ Unknown option: %s%s\nRun %sweather -h%s for usage.\n' \
+				"$red" "$arg" "$error_reset" "$error_yellow" "$error_reset" >&2
+			return 1
+			;;
+		*)
+			location=$location$separator$arg
+			separator=' '
+			;;
+		esac
+	done
+
+	if [ "$moon" -eq 1 ]; then
+		path=Moon
+		format=''
+	else
+		# Encode the location byte by byte for the URL path.
+		path=$(
+			LC_ALL=C
+			export LC_ALL
+			while [ -n "$location" ]; do
+				rest=${location#?}
+				byte=${location%"$rest"}
+				case $byte in
+				[a-zA-Z0-9._~-]) printf '%s' "$byte" ;;
+				*) printf '%%%02X' "'$byte" ;;
+				esac
+				location=$rest
+			done
+		)
+	fi
+
+	printf '%sFetching weather data...%s\n' "$cyan" "$reset"
+	curl -fsS -m 10 -- "https://wttr.in/$path$format"
+)
+
+weather "$@"

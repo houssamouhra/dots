@@ -1,0 +1,159 @@
+#!/bin/sh
+
+# extract unpacks one or more archives based on their filename extensions.
+# Run it without arguments to display usage instructions.
+#
+# Usage
+#   extract <archive> [archive ...]
+#   extract - <extension> < <archive>
+#
+# Examples
+#   extract photos.zip backup.tar.gz
+#   extract - tar.gz < backup.tar.gz
+#
+# Inspired by https://github.com/xvoland/Extract/blob/master/extract.sh
+
+extract() (
+    C_RED='' C_GREEN='' C_YELLOW='' C_CYAN='' C_OUT_RESET='' C_ERR_RESET=''
+    if [ -t 1 ]; then
+        C_GREEN=$(printf '\033[32m')
+        C_YELLOW=$(printf '\033[33m')
+        C_CYAN=$(printf '\033[36m')
+        C_OUT_RESET=$(printf '\033[0m')
+    fi
+    if [ -t 2 ]; then
+        C_RED=$(printf '\033[31m')
+        C_ERR_RESET=$(printf '\033[0m')
+    fi
+
+    if [ "$#" -eq 0 ]; then
+        printf 'Usage: %sextract%s <file> [file...]\n' "$C_YELLOW" "$C_OUT_RESET"
+        printf '       ... | %sextract%s - <ext>\n' "$C_YELLOW" "$C_OUT_RESET"
+        return 1
+    fi
+
+    failed=0
+    while [ "$#" -gt 0 ]; do
+        file=$1
+        shift
+
+        if [ "$file" = - ]; then
+            if [ -z "${1-}" ]; then
+                printf "%sError: must provide extension after '-' (stdin mode)%s\n" \
+                    "$C_RED" "$C_ERR_RESET" >&2
+                return 1
+            fi
+            ext=$1
+            shift
+        elif [ ! -f "$file" ]; then
+            printf "%s'%s' - file doesn't exist%s\n" "$C_RED" "$file" "$C_ERR_RESET" >&2
+            failed=1
+            continue
+        else
+            printf '%sExtracting: %s%s\n' "$C_YELLOW" "$file" "$C_OUT_RESET"
+        fi
+
+        if ! (
+            archive=$file
+            if [ "$file" = - ]; then
+                case "$ext" in
+                */*)
+                    printf '%sextract: invalid stdin extension: %s%s\n' \
+                        "$C_RED" "$ext" "$C_ERR_RESET" >&2
+                    exit 1
+                    ;;
+                esac
+
+                tmpdir=$(mktemp -d "${TMPDIR:-/tmp}/extract.stdin.XXXXXX") || {
+                    printf '%sextract: could not create a temp directory%s\n' \
+                        "$C_RED" "$C_ERR_RESET" >&2
+                    exit 1
+                }
+
+                archive=$tmpdir/archive.$ext
+                trap 'rm -f "$tmpdir/archive.$ext"; rmdir "$tmpdir" 2>/dev/null || :' 0
+                trap 'exit 1' HUP INT TERM
+
+                if ! cat >"$archive"; then
+                    printf '%sextract: could not read stdin%s\n' "$C_RED" "$C_ERR_RESET" >&2
+                    exit 1
+                fi
+
+                printf '%sSaved stdin to temp file: %s%s\n' "$C_CYAN" "$archive" "$C_OUT_RESET"
+            fi
+
+            case "$archive" in
+            -*) archive=./$archive ;;
+            esac
+
+            # The final dot preserves trailing newlines during command substitution.
+            lower=$(printf '%s.' "$archive" | LC_ALL=C tr '[:upper:]' '[:lower:]')
+            case "${lower%.}" in
+            *.cbt | *.tar.bz2 | *.tar.gz | *.tar.xz | *.tbz2 | *.tgz | *.txz | *.tar)
+                tar -xvf "$archive"
+                ;;
+            *.lzma) unlzma "$archive" ;;
+            *.appimage)
+                case "$archive" in
+                */*) ;;
+                *) archive=./$archive ;;
+                esac
+                "$archive" --appimage-extract
+                ;;
+            *.tar.lz4) tar --use-compress-program=lz4 -xvf "$archive" ;;
+            *.lz4) lz4 -d "$archive" ;;
+            *.tar.br) tar --use-compress-program=brotli -xvf "$archive" ;;
+            *.bz2) bunzip2 "$archive" ;;
+            *.cbr | *.rar) unrar x -ad "$archive" ;;
+            *.gz) gunzip "$archive" ;;
+            *.cbz | *.epub | *.zip) unzip "$archive" ;;
+            *.z) uncompress "$archive" ;;
+            *.7z | *.apk | *.arj | *.cab | *.cb7 | *.chm | *.deb | *.iso | *.lzh | *.msi | *.pkg | *.rpm | *.udf | *.wim | *.xar | *.vhd)
+                7z x "$archive"
+                ;;
+            *.xz) unxz "$archive" ;;
+            *.exe) cabextract "$archive" ;;
+            *.cpio) cpio -id <"$archive" ;;
+            *.cba | *.ace) unace x "$archive" ;;
+            *.zpaq) zpaq x "$archive" ;;
+            *.arc) arc e "$archive" ;;
+            *.cso)
+                ciso 0 "$archive" "$archive.iso" &&
+                    7z x "$archive.iso" &&
+                    rm -f "$archive"
+                ;;
+            *.zlib)
+                zlib-flate -uncompress <"$archive" >"${archive%.*}" &&
+                    rm -f "$archive"
+                ;;
+            *.dmg)
+                mnt_dir=$(mktemp -d) &&
+                    hdiutil mount "$archive" -mountpoint "$mnt_dir" &&
+                    printf '%sMounted at: %s%s\n' "$C_GREEN" "$mnt_dir" "$C_OUT_RESET"
+                ;;
+            *.tar.zst) tar -I zstd -xvf "$archive" ;;
+            *.zst) zstd -d "$archive" ;;
+            *)
+                printf "%sextract: '%s' - unknown archive method%s\n" \
+                    "$C_RED" "$archive" "$C_ERR_RESET" >&2
+                exit 1
+                ;;
+            esac
+        ) then
+            if [ "$file" != - ]; then
+                printf "%sextract: failed to extract '%s'%s\n" \
+                    "$C_RED" "$file" "$C_ERR_RESET" >&2
+            fi
+            failed=1
+        fi
+    done
+
+    if [ "$failed" -ne 0 ]; then
+        printf '%sExtraction finished with errors%s\n' "$C_RED" "$C_ERR_RESET" >&2
+        return 1
+    fi
+
+    printf '%sExtraction complete!%s\n' "$C_GREEN" "$C_OUT_RESET"
+)
+
+extract "$@"

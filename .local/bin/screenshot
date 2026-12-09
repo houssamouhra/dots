@@ -37,44 +37,56 @@ monitor_geometry() {
 }
 
 case "${1:-}" in
-    # Region -> clipboard
-    region)
-        tmp="$(mktemp)"
-        if maim -s "$tmp" 2>/dev/null &&
-           xclip -selection clipboard -t image/png -i "$tmp"; then
-            notify "Screenshot" "Region copied to clipboard"
-        else
+# Region -> clipboard
+region)
+    tmp="$(mktemp)"
+    trap 'rm -f "$tmp"' EXIT
+
+    if ! capture_error="$(maim -s -f png "$tmp" 2>&1)"; then
+        case "$capture_error" in
+        *"Selection was cancelled by keystroke or right-click."*)
             notify "Screenshot" "Region selection cancelled"
-        fi
-        rm -f "$tmp"
-        ;;
-
-    # Active window -> file
-    window)
-        file="$SCREENSHOT_DIR/$(timestamp).png"
-        win="$(xdotool getactivewindow 2>/dev/null || true)"
-
-        if [ -n "$win" ] && maim -i "$win" "$file"; then
-            notify "Screenshot" "Window saved" "$file"
-        else
-            notify "Screenshot" "Failed to capture window"
-        fi
-        ;;
-
-    # Current monitor -> file
-    output | monitor)
-        file="$SCREENSHOT_DIR/$(timestamp).png"
-        geom="$(monitor_geometry || true)"
-
-        if [ -n "$geom" ] && maim -g "$geom" "$file"; then
-            notify "Screenshot" "Monitor saved" "$file"
-        else
-            notify "Screenshot" "Failed to capture monitor"
-        fi
-        ;;
-
-    *)
-        echo "Usage: $0 {region|window|output}" >&2
+            exit 0
+            ;;
+        esac
+        printf '%s\n' "$capture_error" >&2
+        notify "Screenshot" "Failed to capture region"
         exit 1
-        ;;
+    fi
+
+    if ! xclip -selection clipboard -t image/png -i "$tmp"; then
+        notify "Screenshot" "Failed to copy region to clipboard"
+        exit 1
+    fi
+    notify "Screenshot" "Region copied to clipboard"
+    ;;
+
+# Active window -> file
+window)
+    file="$SCREENSHOT_DIR/$(timestamp).png"
+    win="$(xdotool getactivewindow 2>/dev/null || true)"
+
+    if [ -n "$win" ] && maim -i "$win" "$file"; then
+        notify "Screenshot" "Window saved" "$file"
+    else
+        notify "Screenshot" "Failed to capture window"
+    fi
+    ;;
+
+# Current monitor -> file
+output | monitor)
+    file="$SCREENSHOT_DIR/$(timestamp).png"
+    geom="$(monitor_geometry || true)"
+
+    if [ -n "$geom" ] && maim -g "$geom" "$file"; then
+        notify "Screenshot" "Monitor saved" "$file"
+    else
+        notify "Screenshot" "Failed to capture monitor"
+    fi
+    ;;
+
+*)
+    echo "Usage: $0 {region|window|output}" >&2
+    exit 1
+    ;;
 esac

@@ -206,6 +206,7 @@ install_pacman \
   openssh \
   pacman-contrib \
   base-devel \
+  sudo \
   zsh \
   tmux \
   zoxide \
@@ -259,6 +260,7 @@ install_pacman \
   adwaita-icon-theme \
   brightnessctl \
   lf \
+  ueberzug \
   zathura \
   zathura-pdf-mupdf \
   ttf-cascadia-code \

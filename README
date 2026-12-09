@@ -1,0 +1,7 @@
+dots
+====
+
+Personal dotfiles for my Artix Linux.
+A minimal, keyboard-driven XLibre setup with dwm, st, zsh and Neovim.
+
+Managed with GNU Stow and organized around the XDG Base Directory specification.

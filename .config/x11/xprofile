@@ -3,7 +3,9 @@
 # Display / Hardware
 xset -b
 xset r rate 200 35
-xsct 5000
+xsct 4500
+
+xrdb ${XDG_CONFIG_HOME:-$HOME/.config}/x11/xresources & xrdbpid=$!
 
 # Start a program if not already running
 run() {
@@ -12,12 +14,15 @@ run() {
 }
 
 # Autostart applications
-run setbg
 run mpd
 run xcompmgr
 run dunst
 run clipmenud
 run unclutter
 run remapd
+run setbg
 run batsignal -w 20 -c 10 -d 5 -e -s -b
 run dwmblocks
+
+# Ensure that xrdb has finished running before moving on to start the WM/DE.
+[ -n "$xrdbpid" ] && wait "$xrdbpid"

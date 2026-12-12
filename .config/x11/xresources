@@ -1,0 +1,7 @@
+! nsxiv
+Nsxiv.window.background: #181818
+Nsxiv.window.foreground: #d8d8d8
+Nsxiv.bar.background:    #181818
+Nsxiv.bar.foreground:    #d8d8d8
+Nsxiv.mark.foreground:   #81a1c1
+Nsxiv.bar.font:          monospace:size=10

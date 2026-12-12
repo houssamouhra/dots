@@ -5,9 +5,6 @@ xset -b
 xset r rate 200 35
 xsct 5000
 
-# Wallpaper
-xwallpaper --zoom "$XDG_DATA_HOME/walls/06.jpg"
-
 # Start a program if not already running
 run() {
     pgrep -u "$(id -u)" -x "$1" >/dev/null 2>&1 ||
@@ -15,6 +12,7 @@ run() {
 }
 
 # Autostart applications
+run setbg
 run mpd
 run xcompmgr
 run dunst

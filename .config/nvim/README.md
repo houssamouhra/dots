@@ -1,8 +1,9 @@
-# nvim-config
+# Neovim
 
-A clean, modern, and modular Neovim configuration focused on web development and general-purpose programming.
-
-Built with [lazy.nvim](https://github.com/folke/lazy.nvim) and the [Tokyo Night](https://github.com/folke/tokyonight.nvim) theme.
+My Neovim setup for web development and general-purpose programming, with
+[lazy.nvim](https://github.com/folke/lazy.nvim), a transparent
+[Tokyo Night](https://github.com/folke/tokyonight.nvim) theme, and shared pane
+navigation with tmux.
 
 ## Features
 
@@ -18,7 +19,7 @@ Built with [lazy.nvim](https://github.com/folke/lazy.nvim) and the [Tokyo Night]
 - **Syntax** — [Treesitter](https://github.com/nvim-treesitter/nvim-treesitter)
 - **Debugging** — [nvim-dap](https://github.com/mfussenegger/nvim-dap)
 - **UI** — [Lualine](https://github.com/nvim-lualine/lualine.nvim), [bufferline](https://github.com/akinsho/bufferline.nvim), [Noice](https://github.com/folke/noice.nvim), [Which-Key](https://github.com/folke/which-key.nvim), [Snacks](https://github.com/folke/snacks.nvim), [Dashboard](https://github.com/nvimdev/dashboard-nvim), [mini.icons](https://github.com/nvim-mini/mini.icons)
-- **Editing** — [Comment.nvim](https://github.com/numToStr/Comment.nvim), [Undotree](https://github.com/mbbill/undotree), [Zen Mode](https://github.com/folke/zen-mode.nvim), [Colorizer](https://github.com/norcalli/nvim-colorizer.lua), [indent-blankline](https://github.com/lukas-reineke/indent-blankline.nvim)
+- **Editing** — [Comment.nvim](https://github.com/numToStr/Comment.nvim), [Undotree](https://github.com/jiaoshijie/undotree), [Colorizer](https://github.com/catgoose/nvim-colorizer.lua), [indent-blankline](https://github.com/lukas-reineke/indent-blankline.nvim), and Zen mode and scratch buffers from Snacks
 - **Web stack** — JavaScript, TypeScript, HTML, CSS, Vue, Tailwind, JSON, etc.
 - **Other** — Lua, Python, Docker, Prisma, YAML, and more
 
@@ -26,9 +27,10 @@ Built with [lazy.nvim](https://github.com/folke/lazy.nvim) and the [Tokyo Night]
 
 ### Required
 
-- [Neovim](https://neovim.io/) ≥ 0.10
-- Git
-- A [Nerd Font](https://www.nerdfonts.com/)
+- [Neovim](https://neovim.io/) ≥ 0.12
+- Git, `curl`, and `tar`
+- `make` for Telescope's native fzf extension and a C compiler for the extension and Treesitter parsers
+- `tree-sitter-cli` ≥ 0.26.1 for the pinned Treesitter version
 
 ### Recommended
 
@@ -36,50 +38,57 @@ Built with [lazy.nvim](https://github.com/folke/lazy.nvim) and the [Tokyo Night]
 - [fd](https://github.com/sharkdp/fd)
 - [lazygit](https://github.com/jesseduffield/lazygit)
 - Clipboard provider (`wl-clipboard`, `xclip`, or `xsel`)
+- A [Nerd Font](https://www.nerdfonts.com/) for icons
 
-Most language servers and development tools are managed through Mason.
+Mason manages most language servers and development tools. Install the runtimes
+needed by the tools you use, such as Node.js and npm for the TypeScript language
+server.
 
 ## Installation
 
-This configuration is designed to work with [GNU Stow](https://www.gnu.org/software/stow/) and is included as a submodule in my [dotfiles](https://github.com/houssamouhra/dotfiles).
+The Neovim config lives directly in `.config/nvim/` in my
+[dotfiles repo](https://github.com/houssamouhra/dots).
+If you already have a Neovim config, move it aside before linking this one.
 
-If you're using the full dotfiles repo, install it from there instead. The steps below are for standalone use.
+### With the rest of the dotfiles
 
-### 1. Back up your existing configuration
+From the root of your `dots` checkout, use [GNU Stow](https://www.gnu.org/software/stow/):
 
-```bash
-mv ~/.config/nvim ~/.config/nvim.bak
-mv ~/.local/share/nvim ~/.local/share/nvim.bak
-mv ~/.local/state/nvim ~/.local/state/nvim.bak
+```sh
+stow -nv -t "$HOME" .
+stow -t "$HOME" .
 ```
 
-### 2. Clone the repository
+The first command previews the changes and reports conflicts. This installs the
+config at `~/.config/nvim`.
 
-```bash
-git clone https://github.com/houssamouhra/nvim-config.git ~/nvim-config
+### Neovim only
+
+On Linux, clone the dotfiles and link just the Neovim directory:
+
+```sh
+git clone https://github.com/houssamouhra/dots.git "$HOME/dots"
+config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
+mkdir -p "$config_home"
+ln -sT "$HOME/dots/.config/nvim" "$config_home/nvim"
 ```
 
-### 3. Install and stow
+If you already have a checkout, skip the clone and use its path in the `ln` command.
 
-```bash
-sudo pacman -S stow
+### First launch
 
-cd ~/nvim-config
-stow .
-```
+Open an existing project file with `nvim`. `lazy.nvim` installs plugins on first
+launch, and opening a file triggers the LSP setup. Use `:Mason` to check tool
+installation and `:LspInfo` to see which servers are attached to the current buffer.
 
-This creates the symlink:
-```text
-~/.config/nvim → ~/nvim-config/.config/nvim
-```
+## Layout
 
-### 4. Start Neovim
-
-```bash
-nvim
-```
-
-`lazy.nvim` will install the plugins on first launch. Mason will handle LSP servers and tools.
+- [`init.lua`](init.lua) bootstraps `lazy.nvim` and loads the config.
+- [`lua/core/`](lua/core/) contains editor options, keymaps, and diagnostic settings.
+- [`lua/plugins/`](lua/plugins/) contains plugin specs.
+- [`lua/theme/`](lua/theme/) contains theme overrides.
+- [`after/lsp/`](after/lsp/) contains language-server settings.
+- [`lazy-lock.json`](lazy-lock.json) records plugin revisions.
 
 ## Keybindings
 
@@ -88,34 +97,34 @@ nvim
 ### General
 
 | Key           | Action                  |
-|---------------|-------------------------|
+| ------------- | ----------------------- |
 | `Ctrl + s`    | Save file               |
 | `Ctrl + q`    | Quit                    |
 | `<leader>sn`  | Save without formatting |
-| `<leader>x`   | Close buffer            |
+| `<leader>x`   | Force-close buffer      |
 | `<leader>b`   | New buffer              |
 | `Tab`         | Next buffer             |
 | `Shift + Tab` | Previous buffer         |
 
 ### Windows & Tabs
 
-| Key          | Action               |
-|--------------|----------------------|
-| `<leader>v`  | Vertical split       |
-| `<leader>h`  | Horizontal split     |
-| `<leader>se` | Equalize splits      |
-| `<leader>m`  | Maximize window      |
-| `<leader>xs` | Close split          |
-| `Ctrl + h/j/k/l` | Navigate windows |
-| `<leader>to` | New tab              |
-| `<leader>tx` | Close tab            |
-| `<leader>tn` | Next tab             |
-| `<leader>tp` | Previous tab         |
+| Key              | Action                 |
+| ---------------- | ---------------------- |
+| `<leader>v`      | Vertical split         |
+| `<leader>h`      | Horizontal split       |
+| `<leader>se`     | Equalize splits        |
+| `<leader>m`      | Close all other splits |
+| `<leader>xs`     | Close split            |
+| `Ctrl + h/j/k/l` | Navigate windows       |
+| `<leader>to`     | New tab                |
+| `<leader>tx`     | Close tab              |
+| `<leader>tn`     | Next tab               |
+| `<leader>tp`     | Previous tab           |
 
 ### File Navigation
 
 | Key                | Action                          |
-|--------------------|---------------------------------|
+| ------------------ | ------------------------------- |
 | `Ctrl + n`         | Toggle Neo-tree                 |
 | `\`                | Reveal current file in Neo-tree |
 | `-`                | Open Oil                        |
@@ -129,7 +138,7 @@ nvim
 ### LSP
 
 | Key          | Action               |
-|--------------|----------------------|
+| ------------ | -------------------- |
 | `gd`         | Go to definition     |
 | `gr`         | Find references      |
 | `gI`         | Go to implementation |
@@ -142,53 +151,31 @@ nvim
 
 ### Git
 
-| Key          | Action               |
-|--------------|----------------------|
-| `<leader>gg` | Lazygit              |
-| `<leader>gp` | Preview hunk         |
-| `<leader>gt` | Toggle line blame    |
-| `<leader>dd` | Diffview             |
-| `<leader>ds` | Diffview (staged)    |
-| `<leader>dc` | Close Diffview       |
+| Key          | Action                                       |
+| ------------ | -------------------------------------------- |
+| `<leader>gg` | Lazygit                                      |
+| `<leader>gp` | Preview hunk                                 |
+| `<leader>gt` | Toggle line blame                            |
+| `<leader>dd` | Diffview                                     |
+| `<leader>ds` | Diffview (staged), unless an LSP is attached |
+| `<leader>dc` | Close Diffview                               |
 
 ### Editing & Utilities
 
-| Key          | Action                            |
-|--------------|-----------------------------------|
-| `Ctrl + /`   | Toggle comment                    |
-| `<leader>u`  | Toggle Undotree                   |
-| `<leader>xx` | Trouble diagnostics               |
-| `<leader>z`  | Zen Mode                          |
-| `<leader>s`  | Scratch buffer                    |
-| `<leader>o`  | Open current HTML file in browser |
+| Key          | Action                           |
+| ------------ | -------------------------------- |
+| `Ctrl + /`   | Toggle comment                   |
+| `<leader>f`  | Format buffer                    |
+| `<leader>u`  | Toggle Undotree                  |
+| `<leader>xx` | Trouble diagnostics              |
+| `<leader>z`  | Zen Mode                         |
+| `<leader>s`  | Scratch buffer                   |
+| `<leader>o`  | Open current file in Zen Browser |
 
 ## Plugin Management
 
-```vim
-:Lazy          " open plugin manager
-:Lazy update   " update all plugins
-:Mason         " open Mason
-```
-
-## Starting Fresh
-
-To completely reset everything:
-
-```bash
-rm -rf ~/.config/nvim
-rm -rf ~/.local/share/nvim
-rm -rf ~/.local/state/nvim
-rm -rf ~/.cache/nvim
-```
-
-Then clone again:
-
-```bash
-git clone https://github.com/houssamouhra/nvim-config.git ~/.config/nvim
-```
-
-> **Warning:** This deletes your configuration, plugins, state, and cache.
-
-## License
-
-[MIT](./LICENSE)
+- `:Lazy` opens the plugin manager.
+- `:Lazy update` updates plugins and rewrites `lazy-lock.json`.
+- `:Lazy restore` restores plugin revisions from `lazy-lock.json`.
+- `:Mason` shows language servers and tools.
+- `:ConformInfo` shows formatters available for the current buffer.

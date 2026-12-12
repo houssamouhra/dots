@@ -1,5 +1,5 @@
 [global]
-font = Maple Mono NF 12
+font = JetBrainsMono NF 12
 frame_width = 1
 frame_color = "#565f89"
 separator_color = frame

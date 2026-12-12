@@ -37,7 +37,6 @@ return {
         json = oxfmt,
         yaml = oxfmt,
         sql = { 'sqruff' },
-        sh = { 'shfmt' },
         tex = { 'tex-fmt' },
       },
 

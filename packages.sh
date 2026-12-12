@@ -217,10 +217,18 @@ install_pacman \
   fzf \
   hyperfine \
   lazygit \
-  serie \
+  curl \
+  bind \
+  iproute2 \
+  iputils \
+  traceroute \
+  openbsd-netcat \
+  wget \
+  nmap \
+  newsboat \
+  lynx \
   git-delta \
   github-cli \
-  lazydocker \
   docker \
   dust \
   jq \
@@ -348,13 +356,11 @@ install_aur \
   spotify \
   bibata-cursor-theme \
   ghgrab-bin \
-  diffnav \
+  mutt-wizard-git \
   lazysql \
   mycli \
   xsct \
   nb \
-  i3lock-color \
-  maplemono-nf \
   dislocker-mbedtls3
 
 success "AUR packages installed."

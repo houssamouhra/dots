@@ -20,7 +20,7 @@ navigation with tmux.
 - **Debugging** — [nvim-dap](https://github.com/mfussenegger/nvim-dap)
 - **UI** — [Lualine](https://github.com/nvim-lualine/lualine.nvim), [bufferline](https://github.com/akinsho/bufferline.nvim), [Noice](https://github.com/folke/noice.nvim), [Which-Key](https://github.com/folke/which-key.nvim), [Snacks](https://github.com/folke/snacks.nvim), [Dashboard](https://github.com/nvimdev/dashboard-nvim), [mini.icons](https://github.com/nvim-mini/mini.icons)
 - **Editing** — [Comment.nvim](https://github.com/numToStr/Comment.nvim), [Undotree](https://github.com/jiaoshijie/undotree), [Colorizer](https://github.com/catgoose/nvim-colorizer.lua), [indent-blankline](https://github.com/lukas-reineke/indent-blankline.nvim), and Zen mode and scratch buffers from Snacks
-- **Web stack** — JavaScript, TypeScript, HTML, CSS, Vue, Tailwind, JSON, etc.
+- **Web stack** — JavaScript, TypeScript, HTML, CSS, Tailwind, JSON, etc.
 - **Other** — Lua, Python, Docker, Prisma, YAML, and more
 
 ## Requirements
@@ -77,9 +77,9 @@ If you already have a checkout, skip the clone and use its path in the `ln` comm
 
 ### First launch
 
-Open an existing project file with `nvim`. `lazy.nvim` installs plugins on first
+Open a project file with `nvim`. `lazy.nvim` installs plugins on first
 launch, and opening a file triggers the LSP setup. Use `:Mason` to check tool
-installation and `:LspInfo` to see which servers are attached to the current buffer.
+installation and `:LspInfo` for LSP health and attached clients.
 
 ## Layout
 
@@ -145,20 +145,20 @@ installation and `:LspInfo` to see which servers are attached to the current buf
 | `K`          | Hover                |
 | `<leader>rn` | Rename               |
 | `<leader>ca` | Code action          |
-| `<leader>ds` | Document symbols     |
+| `<leader>ls` | Document symbols     |
 | `<leader>ws` | Workspace symbols    |
 | `<leader>th` | Toggle inlay hints   |
 
 ### Git
 
-| Key          | Action                                       |
-| ------------ | -------------------------------------------- |
-| `<leader>gg` | Lazygit                                      |
-| `<leader>gp` | Preview hunk                                 |
-| `<leader>gt` | Toggle line blame                            |
-| `<leader>dd` | Diffview                                     |
-| `<leader>ds` | Diffview (staged), unless an LSP is attached |
-| `<leader>dc` | Close Diffview                               |
+| Key          | Action            |
+| ------------ | ----------------- |
+| `<leader>gg` | Lazygit           |
+| `<leader>gp` | Preview hunk      |
+| `<leader>gt` | Toggle line blame |
+| `<leader>dd` | Diffview          |
+| `<leader>ds` | Diffview (staged) |
+| `<leader>dc` | Close Diffview    |
 
 ### Editing & Utilities
 

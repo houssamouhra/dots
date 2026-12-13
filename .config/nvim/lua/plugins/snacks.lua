@@ -14,7 +14,15 @@ return {
       timeout = 3000,
     },
     quickfile = { enabled = true },
-    scroll = { enabled = true },
+    scroll = {
+      enabled = true,
+      animate = {
+        duration = { step = 8, total = 120 },
+      },
+      animate_repeat = {
+        duration = { step = 4, total = 40 },
+      },
+    },
     statuscolumn = { enabled = true },
     words = { enabled = true },
 

@@ -8,7 +8,6 @@ return {
       typescript = { 'oxlint' },
       javascriptreact = { 'oxlint' },
       typescriptreact = { 'oxlint' },
-      vue = { 'oxlint' },
       python = { 'ruff' },
       dockerfile = { 'hadolint' },
       sql = { 'sqruff' },

@@ -9,7 +9,6 @@ return {
     'less',
     'javascriptreact',
     'typescriptreact',
-    'vue',
     'svelte',
     'astro',
   },

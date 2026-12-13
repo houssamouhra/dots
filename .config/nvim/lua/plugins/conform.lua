@@ -30,7 +30,6 @@ return {
         typescript = oxfmt,
         javascriptreact = oxfmt,
         typescriptreact = oxfmt,
-        vue = oxfmt,
         html = oxfmt,
         css = oxfmt,
         markdown = oxfmt,

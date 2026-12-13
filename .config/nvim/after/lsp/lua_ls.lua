@@ -1,41 +1,18 @@
-local root_markers1 = {
-  '.emmyrc.json',
-  '.luarc.json',
-  '.luarc.jsonc',
-}
-local root_markers2 = {
-  '.luacheckrc',
-  '.stylua.toml',
-  'stylua.toml',
-  'selene.toml',
-  'selene.yml',
-}
-
 ---@type vim.lsp.Config
 return {
-  cmd = { 'lua-language-server' },
-  filetypes = { 'lua' },
-  root_markers = vim.fn.has 'nvim-0.11.3' == 1 and { root_markers1, root_markers2, { '.git' } }
-    or vim.list_extend(vim.list_extend(root_markers1, root_markers2), { '.git' }),
-  settings = {
-    Lua = {
-      codeLens = { enable = true },
-      hint = { enable = true, semicolon = 'Disable' },
-      completion = {
-        callSnippet = 'Replace',
+  before_init = function(_, config)
+    local nvim_config = vim.uv.fs_realpath(vim.fn.stdpath 'config')
+    if not nvim_config or not config.root_dir or vim.uv.fs_realpath(config.root_dir) ~= nvim_config then
+      return
+    end
+
+    config.settings = vim.tbl_deep_extend('force', config.settings or {}, {
+      Lua = {
+        completion = { callSnippet = 'Replace' },
+        runtime = { version = 'LuaJIT', path = { 'lua/?.lua', 'lua/?/init.lua' } },
+        workspace = { checkThirdParty = false, library = { vim.env.VIMRUNTIME } },
+        diagnostics = { globals = { 'vim' }, disable = { 'missing-fields' } },
       },
-      runtime = { version = 'LuaJIT' },
-      workspace = {
-        checkThirdParty = false,
-        library = vim.api.nvim_get_runtime_file('', true),
-      },
-      diagnostics = {
-        globals = { 'vim' },
-        disable = { 'missing-fields' },
-      },
-      format = {
-        enable = false,
-      },
-    },
-  },
+    })
+  end,
 }

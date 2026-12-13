@@ -5,6 +5,9 @@ xset -b
 xset r rate 200 35
 xsct 4500
 
+# set the background with the `setbg` script
+setbg &
+
 xrdb ${XDG_CONFIG_HOME:-$HOME/.config}/x11/xresources & xrdbpid=$!
 
 # Start a program if not already running
@@ -20,7 +23,6 @@ run dunst
 run clipmenud
 run unclutter
 run remapd
-run setbg
 run batsignal -w 20 -c 10 -d 5 -e -s -b
 run dwmblocks
 

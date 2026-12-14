@@ -4,17 +4,9 @@
       "rev": "2f3c87732513b4a849e87936b9d077288167f94b",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
-    "indent-blankline.nvim": {
-      "rev": "241f445e6b6e71880a5c535d450e36d9e85c9f61",
-      "src": "https://github.com/lukas-reineke/indent-blankline.nvim"
-    },
     "mini.pick": {
       "rev": "da1e0a2ffc88e25a69261624668f11b48268146b",
       "src": "https://github.com/nvim-mini/mini.pick"
-    },
-    "nvim-autopairs": {
-      "rev": "3172f40c16563db871a58f20d205c710ad782311",
-      "src": "https://github.com/windwp/nvim-autopairs"
     },
     "nvim-lspconfig": {
       "rev": "6e6b6d1c762fb8c1ea0af1029c87103e65141922",

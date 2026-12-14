@@ -1,5 +1,3 @@
-HISTFILE="$XDG_CACHE_HOME/zsh/history"
-[[ -d ${HISTFILE:h} ]] || mkdir -p ${HISTFILE:h}
 HISTSIZE=100000
 SAVEHIST=$HISTSIZE
 

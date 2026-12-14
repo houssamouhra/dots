@@ -13,7 +13,12 @@ case $BLOCK_BUTTON in
 	6) setsid -f "$TERMINAL" -e "$EDITOR" "$0" ;;
 esac
 
-unread="$(find "${XDG_DATA_HOME:-$HOME/.local/share}"/mail/*/[Ii][Nn][Bb][Oo][Xx]/new/* -type f | wc -l 2>/dev/null)"
+unread="$(
+	for inbox in "${XDG_DATA_HOME:-$HOME/.local/share}"/mail/*/[Ii][Nn][Bb][Oo][Xx]/new; do
+		[ -d "$inbox" ] || continue
+		find "$inbox/" -maxdepth 1 -type f ! -name '.*' -printf '.\n'
+	done | wc -l
+)"
 
 pidof mbsync >/dev/null 2>&1 && icon="🔃"
 

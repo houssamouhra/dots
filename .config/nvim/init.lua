@@ -1,59 +1,47 @@
--- Set up the Lazy plugin manager
-local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
-if not (vim.uv or vim.loop).fs_stat(lazypath) then
-  local lazyrepo = 'https://github.com/folke/lazy.nvim.git'
-  local out = vim.fn.system { 'git', 'clone', '--filter=blob:none', '--branch=stable', lazyrepo, lazypath }
-  if vim.v.shell_error ~= 0 then
-    vim.api.nvim_echo({
-      { 'Failed to clone lazy.nvim:\n', 'ErrorMsg' },
-      { out, 'WarningMsg' },
-      { '\nPress any key to exit...' },
-    }, true, {})
-    vim.fn.getchar()
-    os.exit(1)
-  end
-end
-vim.opt.rtp:prepend(lazypath)
+vim.o.number = true
+vim.o.relativenumber = true
+vim.o.signcolumn = 'yes'
+vim.o.wrap = false
+vim.o.tabstop = 4
+vim.o.swapfile = false
+vim.g.mapleader = ' '
+vim.o.winborder = 'rounded'
+vim.o.clipboard = 'unnamedplus'
 
--- Load core config
-require 'core.options'
-require 'core.keymaps'
-require 'core.diagnostics'
+vim.keymap.set('n', '<leader>o', ':update<CR> :source<CR>')
+vim.keymap.set('n', '<leader>w', ':write<CR>')
+vim.keymap.set('n', '<leader>q', ':quit<CR>')
 
--- Load theme & plugins
-require('lazy').setup {
-  require 'theme.tokyonight',
-  require 'plugins.autocompletion',
-  require 'plugins.bufferline',
-  require 'plugins.cmdline',
-  require 'plugins.comment',
-  require 'plugins.conform',
-  require 'plugins.dashboard',
-  require 'plugins.debugging',
-  require 'plugins.diffview',
-  require 'plugins.gitsigns',
-  require 'plugins.icons',
-  require 'plugins.indent-blankline',
-  require 'plugins.inline-diagnostic',
-  require 'plugins.lsp',
-  require 'plugins.lualine',
-  require 'plugins.markdown',
-  require 'plugins.misc',
-  require 'plugins.neo-tree',
-  require 'plugins.nvim-autopairs',
-  require 'plugins.nvim-colorizer',
-  require 'plugins.nvim-lint',
-  require 'plugins.nvim-surround',
-  require 'plugins.nvim-ts-autotag',
-  require 'plugins.oil',
-  require 'plugins.plenary',
-  require 'plugins.snacks',
-  require 'plugins.telescope-fzf-native',
-  require 'plugins.telescope-ui-select',
-  require 'plugins.telescope',
-  require 'plugins.tmux-navigator',
-  require 'plugins.treesitter',
-  require 'plugins.trouble',
-  require 'plugins.undotree',
-  require 'plugins.vim-test',
-}
+vim.pack.add({
+	{ src = 'https://github.com/folke/tokyonight.nvim' },
+	{ src = 'https://github.com/stevearc/oil.nvim' },
+	{ src = 'https://github.com/nvim-mini/mini.pick' },
+	{ src = 'https://github.com/neovim/nvim-lspconfig' },
+	{ src = 'https://github.com/christoomey/vim-tmux-navigator' },
+	{ src = 'https://github.com/lewis6991/gitsigns.nvim' },
+})
+
+vim.api.nvim_create_autocmd('LspAttach', {
+	callback = function(ev)
+		local client = vim.lsp.get_client_by_id(ev.data.client_id)
+		if client:supports_method('textDocument/completion') then
+			vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
+		end
+	end,
+})
+vim.cmd('set completeopt+=noselect')
+
+require 'mini.pick'.setup()
+require 'oil'.setup()
+
+vim.keymap.set('n', '<leader>f', ':Pick files<CR>')
+vim.keymap.set('n', '<leader>h', ':Pick help<CR>')
+vim.keymap.set('n', '<leader>e', ':Oil<CR>')
+
+vim.lsp.enable({ "lua_ls", "ts_ls", "emmet_language_server" })
+vim.keymap.set('n', '<leader>lf', vim.lsp.buf.format)
+
+vim.cmd("colorscheme tokyonight-night")
+vim.cmd(":hi statusline guibg=NONE")
+vim.cmd('highlight Normal guibg=NONE')
+vim.cmd('highlight NormalNC guibg=NONE')

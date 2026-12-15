@@ -209,6 +209,8 @@ install_pacman \
   sudo \
   zsh \
   tmux \
+  neovim \
+  lua-language-server \
   zoxide \
   bat \
   eza \
@@ -247,7 +249,6 @@ install_pacman \
   stow \
   ttyper \
   cmatrix \
-  neovim \
   pipewire-openrc \
   pipewire-pulse-openrc \
   wireplumber-openrc \
@@ -361,6 +362,8 @@ install_aur \
   mycli \
   xsct \
   nb \
+  mpv-uosc \
+  mpv-thumbfast-git \
   dislocker-mbedtls3
 
 success "AUR packages installed."

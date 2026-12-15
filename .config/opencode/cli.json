@@ -1,0 +1,48 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "tokyo-transparent",
+    "mode": "system"
+  },
+  "tabs": {
+    "mode": "auto",
+    "scope": "cwd",
+    "layout": "horizontal",
+    "indicators": "status"
+  },
+  "prompt": {
+    "editor": true,
+    "paste": "compact"
+  },
+  "attention": {
+    "sound": true,
+    "volume": 0.30000000000000004,
+    "notifications": true
+  },
+  "terminal": {
+    "title": true,
+    "copy": "select"
+  },
+  "animations": false,
+  "session": {
+    "sidebar": "auto",
+    "scrollbar": false,
+    "submit_scroll": "bottom",
+    "thinking": "hide",
+    "verbosity": "low",
+    "image_preview": false,
+    "tps": true,
+    "new_location": "launch",
+    "permissions": "prompt"
+  },
+  "diffs": {
+    "view": "auto",
+    "wrap": "word",
+    "tree": true,
+    "single": false
+  },
+  "mouse": true,
+  "scroll": {
+    "acceleration": true
+  }
+}

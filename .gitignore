@@ -4,3 +4,4 @@
 .config/atac/*.json
 .config/ncmpcpp/error.log
 .config/newsboat/urls
+.config/opencode

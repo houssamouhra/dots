@@ -1,15 +1,19 @@
 {
   "plugins": {
-    "gitsigns.nvim": {
-      "rev": "2f3c87732513b4a849e87936b9d077288167f94b",
-      "src": "https://github.com/lewis6991/gitsigns.nvim"
+    "mini.diff": {
+      "rev": "92385df93f81a0934e50c03615865041bc074b28",
+      "src": "https://github.com/nvim-mini/mini.diff"
     },
     "mini.pick": {
       "rev": "da1e0a2ffc88e25a69261624668f11b48268146b",
       "src": "https://github.com/nvim-mini/mini.pick"
     },
+    "mini.statusline": {
+      "rev": "5b71f198cf3a2039d1786362274316841379b665",
+      "src": "https://github.com/nvim-mini/mini.statusline"
+    },
     "nvim-lspconfig": {
-      "rev": "6e6b6d1c762fb8c1ea0af1029c87103e65141922",
+      "rev": "e9e80b9682822afeadcc25d4aa44b574bddcf975",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "oil.nvim": {

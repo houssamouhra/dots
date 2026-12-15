@@ -234,6 +234,7 @@ install_pacman \
   docker \
   dust \
   jq \
+  lf \
   keychain \
   tealdeer \
   trash-cli \
@@ -266,10 +267,10 @@ install_pacman \
   elogind-openrc \
   iwd-openrc \
   dbus-openrc \
+  impala \
   openresolv \
   adwaita-icon-theme \
   brightnessctl \
-  lf \
   ueberzug \
   zathura \
   zathura-pdf-mupdf \

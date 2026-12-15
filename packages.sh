@@ -264,21 +264,19 @@ install_pacman \
   playerctl \
   ncmpcpp \
   elogind-openrc \
-  connman-openrc \
-  wpa_supplicant-openrc \
+  iwd-openrc \
+  dbus-openrc \
+  openresolv \
   adwaita-icon-theme \
   brightnessctl \
   lf \
   ueberzug \
   zathura \
   zathura-pdf-mupdf \
-  ttf-cascadia-code \
   ttf-jetbrains-mono-nerd \
+  ttf-libertinus \
   noto-fonts \
   noto-fonts-emoji \
-  noto-fonts-cjk \
-  ttf-liberation \
-  ttf-dejavu \
   bluez-openrc \
   bluez-utils \
   bluetui \
@@ -364,7 +362,9 @@ install_aur \
   nb \
   mpv-uosc \
   mpv-thumbfast-git \
-  dislocker-mbedtls3
+  dislocker-mbedtls3 \
+  ttf-font-awesome-4 \
+  ttf-joypixels
 
 success "AUR packages installed."
 
@@ -430,12 +430,4 @@ printf "  - XLibre\n"
 printf "  - AUR packages\n"
 printf "  - Batsignal\n"
 printf "  - Statcode\n"
-
-printf "\n"
-warn "Review your OpenRC services and enable the ones you need."
-printf "  sudo rc-service bluetoothd start\n"
-printf "  sudo rc-service elogind start\n"
-printf "  sudo rc-service connmand start\n"
-
-warn "A reboot is recommended after installation."
 printf "\n"

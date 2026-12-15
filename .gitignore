@@ -1,5 +1,6 @@
-.config/mpv/scripts/uosc/
+.config/mpv/scripts/uosc
 .config/tmux/plugins
 .config/atac/atac.log
 .config/atac/*.json
 .config/ncmpcpp/error.log
+.config/newsboat/urls

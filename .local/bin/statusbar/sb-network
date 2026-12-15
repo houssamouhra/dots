@@ -2,7 +2,7 @@
 # Network status for dwmblocks-async: "󰤨"
 
 case "$BLOCK_BUTTON" in
-1) setsid -f st -e cmtui >/dev/null 2>&1 ;; # left click → network TUI
+1) setsid -f st -e impala >/dev/null 2>&1 ;; # left click → network TUI
 esac
 
 eth_linked=0

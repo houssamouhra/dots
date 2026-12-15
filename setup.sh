@@ -162,6 +162,8 @@ warn "Review your OpenRC services and enable the ones you need."
 printf "  sudo rc-service bluetoothd start\n"
 printf "  sudo rc-service elogind start\n"
 printf "  sudo rc-service connmand start\n"
+printf "  sudo rc-service dbus start\n"
+printf "  sudo rc-service iwd start\n"
 
 warn "A reboot is recommended after the installation."
 

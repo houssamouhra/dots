@@ -124,6 +124,20 @@ stow -t "$HOME" .
 
 success "Dotfiles stowed."
 
+# mpv uosc
+info "Linking mpv uosc..."
+
+UOSC_SRC="/usr/share/mpv/scripts/uosc"
+MPV_SCRIPTS_DIR="$HOME/.config/mpv/scripts"
+
+if [ ! -d "$UOSC_SRC" ]; then
+  warn "uosc not found at $UOSC_SRC. Skipping (is it installed?)."
+else
+  mkdir -p "$MPV_SCRIPTS_DIR"
+  ln -sfn "$UOSC_SRC" "$MPV_SCRIPTS_DIR/uosc"
+  success "uosc linked."
+fi
+
 # Finished
 printf "\n"
 printf "${GREEN}========================================${NC}\n"

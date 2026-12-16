@@ -358,6 +358,7 @@ install_aur \
   bibata-cursor-theme \
   ghgrab-bin \
   mutt-wizard-git \
+  tmux-plugin-manager \
   lazysql \
   mycli \
   xsct \

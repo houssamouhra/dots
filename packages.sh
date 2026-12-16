@@ -245,6 +245,7 @@ install_pacman \
   fnm \
   uv \
   btop \
+  opencode \
   imagemagick \
   fastfetch \
   stow \

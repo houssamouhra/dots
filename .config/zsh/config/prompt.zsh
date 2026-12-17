@@ -17,7 +17,6 @@
 #
 # Conventions: helper functions return their value in $REPLY instead of
 # printing, so callers avoid a $(...) subshell (a fork) on every prompt.
-# ──────────────────────────────────────────────────────────────────────────────
 
 autoload -Uz add-zsh-hook
 setopt PROMPT_SUBST
@@ -30,7 +29,7 @@ typeset -gi _GITSTATUS_READY=0
 # Show the duration of a command only if it took at least this many seconds
 typeset -gi PROMPT_DURATION_THRESHOLD=2
 
-# ── Git segment ───────────────────────────────────────────────────────────────
+# GIT SEGMENT
 # Sets REPLY to the branch/tag + status icons.
 _prompt_git() {
 	case $VCS_STATUS_RESULT in
@@ -63,7 +62,7 @@ _prompt_git() {
 	(( $#segments )) && REPLY+=" %B%F{red}[${(j::)segments}]%f%b"
 }
 
-# ── Path segment ──────────────────────────────────────────────────────────────
+# PATH SEGMENT
 # Sets REPLY to a truncated path: repo-relative inside git, otherwise the
 # last 1-2 directories.
 _prompt_path() {
@@ -123,7 +122,7 @@ _prompt_refresh_path() {
 	fi
 }
 
-# ── gitstatus ─────────────────────────────────────────────────────────────────
+# GITSTATUS
 # Async callback: update git info and redraw only if something changed.
 _prompt_gitstatus_cb() {
 	local old_git=$GIT_INFO old_path=$PATH_INFO
@@ -151,7 +150,7 @@ else
 	_prompt_gitstatus_init
 fi
 
-# ── Hooks ─────────────────────────────────────────────────────────────────────
+# HOOKS
 _prompt_preexec() {
 	_PROMPT_START_TIME=$SECONDS
 }
@@ -192,7 +191,7 @@ _prompt_precmd() {
 add-zsh-hook preexec _prompt_preexec
 add-zsh-hook precmd  _prompt_precmd
 
-# ── Prompt ────────────────────────────────────────────────────────────────────
+# PROMPT
 # One-line prompt
 PROMPT='%B%F{blue}${PATH_INFO}%f%b ${GIT_INFO:+${GIT_INFO} }${CMD_STATUS} '
 

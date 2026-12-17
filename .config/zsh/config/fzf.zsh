@@ -1,10 +1,8 @@
 # Requires fzf >= 0.48 (`fzf --zsh`).
 # Must be sourced AFTER plugins.zsh: fzf's init is queued with zsh-defer, and
 # the queue runs in order, so fzf-tab is already loaded when fzf initializes.
-# ──────────────────────────────────────────────────────────────────────────────
 
-
-# ── Options ───────────────────────────────────────────────────────────────────
+# OPTIONS
 # Unified preview: directories -> tree, files -> bat
 FZF_PREVIEW="--preview '$XDG_CONFIG_HOME/fzf/preview.sh {}'"
 export FZF_DEFAULT_OPTS_FILE="$XDG_CONFIG_HOME/fzf/config"
@@ -14,7 +12,7 @@ export FZF_CTRL_T_OPTS="$FZF_PREVIEW \
 --multi \
 --bind 'ctrl-o:execute(${EDITOR:-nvim} {+})+abort'"
 
-# Alt+C: directory preview
+# Esc+C: directory preview
 export FZF_ALT_C_OPTS="$FZF_PREVIEW"
 
 # Ctrl+R: reverse history search with inline info
@@ -25,7 +23,7 @@ export FZF_CTRL_R_OPTS="\
 --exact \
 --inline-info"
 
-# ── Initialization ────────────────────────────────────────────────────────────
+# INITIALIZATION
 # Run a command deferred if zsh-defer exists, otherwise immediately.
 _fzf_defer() {
 	if (( $+functions[zsh-defer] )); then
@@ -57,7 +55,7 @@ _fzf_git_script="$XDG_CONFIG_HOME/fzf-git/fzf-git.sh"
 [[ -r $_fzf_git_script ]] && _fzf_defer source "$_fzf_git_script"
 unset _fzf_git_script
 
-# ── Helpers ───────────────────────────────────────────────────────────────────
+# HELPERS
 # fzf_ssh: pick a host from ~/.ssh/config and connect
 # (handles several aliases per Host line, skips wildcards, any letter case)
 fzf_ssh() {

@@ -1,16 +1,16 @@
 #!/bin/sh
 
 # Profile file, runs on login. Environmental variables are set here.
-export LANG=en_US.UTF-8
+export LANG="en_US.UTF-8"
 
 # add all directories in `~/.local/bin` to $path
 export PATH="$PATH:$(find -L ~/.local/bin -type d | paste -sd ':' -)"
 
 # Default editor and pager
-export EDITOR=nvim
+export EDITOR="nvim"
 export VISUAL=$EDITOR
 export TERMINAL="st"
-export PAGER=less
+export PAGER="less"
 export MANPAGER=$PAGER
 export BROWSER="zen-browser"
 
@@ -41,8 +41,8 @@ esac
 # Other program settings:
 export DOCKER_CLI_HINTS=false
 export SUDO_ASKPASS="$HOME/.local/bin/dmenupass"
-export GTK_THEME=Adwaita:dark
-export XCURSOR_THEME=Bibata-Modern-Classic
+export GTK_THEME="Adwaita:dark"
+export XCURSOR_THEME="Bibata-Modern-Classic"
 export XCURSOR_SIZE=22
 
 # Start graphical server on user's current tty if not already running.

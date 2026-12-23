@@ -1,3 +1,7 @@
+vim.loader.enable()
+
+vim.g.mapleader = ' '
+
 -- options
 vim.o.number = true
 vim.o.relativenumber = true
@@ -15,9 +19,7 @@ vim.o.backup = false
 vim.o.swapfile = false
 vim.o.winborder = 'rounded'
 vim.o.clipboard = 'unnamedplus'
-vim.o.completeopt = 'menu,popup,noselect'
-
-vim.g.mapleader = ' '
+vim.o.completeopt = 'menuone,noselect,popup'
 
 local map = vim.keymap.set
 local group = vim.api.nvim_create_augroup('user', { clear = true })
@@ -58,7 +60,7 @@ vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufNewFile' }, {
 local function preview_hunk()
     if not MiniDiff then return end
     local data = MiniDiff.get_buf_data(0)
-    if not data then return end
+    if not data or not data.ref_text then return end
 
     local line = vim.fn.line('.')
     local ref = vim.split(data.ref_text, '\n', { plain = true })
@@ -75,13 +77,21 @@ local function preview_hunk()
                 local new = vim.api.nvim_buf_get_lines(0, h.buf_start - 1, h.buf_start - 1 + h.buf_count, false)
                 for _, l in ipairs(new) do out[#out + 1] = '+' .. l end
             end
-            vim.lsp.util.open_floating_preview(out, 'diff', { border = 'single' })
+            vim.lsp.util.open_floating_preview(out, 'diff')
             return
         end
     end
 end
 
 -- lsp
+vim.lsp.config('lua_ls', {
+    settings = {
+        Lua = {
+            runtime = { version = 'LuaJIT' },
+            workspace = { library = { vim.env.VIMRUNTIME } },
+        },
+    },
+})
 vim.lsp.enable({ 'lua_ls', 'ts_ls', 'texlab' })
 
 vim.api.nvim_create_autocmd('LspAttach', {
@@ -95,11 +105,13 @@ vim.api.nvim_create_autocmd('LspAttach', {
 })
 
 -- keymaps
-map('n', '<leader>o', '<cmd>update<CR><cmd>source<CR>')
-map('n', '<leader>w', '<cmd>write<CR>')
-map('n', '<leader>q', '<cmd>quit<CR>')
-map('n', '<leader>e', '<cmd>Oil<CR>')
-map('n', '<leader>f', '<cmd>Pick files<CR>')
-map('n', '<leader>h', '<cmd>Pick help<CR>')
-map('n', '<leader>gp', preview_hunk)
-map('n', '<leader>lf', function() vim.lsp.buf.format() end)
+map('n', '<leader>o', '<cmd>update<CR><cmd>source<CR>', { desc = 'Save and source file' })
+map('n', '<leader>w', '<cmd>write<CR>', { desc = 'Write' })
+map('n', '<leader>q', '<cmd>quit<CR>', { desc = 'Quit' })
+map('n', '<leader>e', '<cmd>Oil<CR>', { desc = 'File explorer' })
+map('n', '<leader>ff', '<cmd>Pick files<CR>', { desc = 'Find files' })
+map('n', '<leader>fg', '<cmd>Pick grep_live<CR>', { desc = 'Live grep' })
+map('n', '<leader>fb', '<cmd>Pick buffers<CR>', { desc = 'Find buffers' })
+map('n', '<leader>fh', '<cmd>Pick help<CR>', { desc = 'Help tags' })
+map('n', '<leader>gp', preview_hunk, { desc = 'Preview hunk' })
+map('n', '<leader>lf', function() vim.lsp.buf.format() end, { desc = 'Format buffer' })

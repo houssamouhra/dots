@@ -36,7 +36,6 @@ case ":$PATH:" in
     *":$PNPM_HOME/bin:"*) ;;
     *) export PATH="$PATH:$PNPM_HOME/bin" ;;
 esac
-# pnpm end
 
 # Other program settings:
 export DOCKER_CLI_HINTS=false

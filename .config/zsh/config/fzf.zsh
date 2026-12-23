@@ -7,10 +7,10 @@
 FZF_PREVIEW="--preview '$XDG_CONFIG_HOME/fzf/preview.sh {}'"
 export FZF_DEFAULT_OPTS_FILE="$XDG_CONFIG_HOME/fzf/config"
 
-# Ctrl+T: multi-select, Ctrl+O opens the selection in $EDITOR (default nvim)
+# Ctrl+T: multi-select, Ctrl+O opens the selection in $EDITOR
 export FZF_CTRL_T_OPTS="$FZF_PREVIEW \
 --multi \
---bind 'ctrl-o:execute(${EDITOR:-nvim} {+})+abort'"
+--bind 'ctrl-o:execute(${EDITOR} {+})+abort'"
 
 # Esc+C: directory preview
 export FZF_ALT_C_OPTS="$FZF_PREVIEW"

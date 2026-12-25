@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 
 if [ -d "$1" ]; then
 	eza --tree --level=3 --color=always "$1" | head -200

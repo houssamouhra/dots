@@ -17,6 +17,7 @@ vim.o.smartcase = true
 vim.o.undofile = true
 vim.o.backup = false
 vim.o.swapfile = false
+vim.o.termguicolors = true
 vim.o.winborder = 'rounded'
 vim.o.clipboard = 'unnamedplus'
 vim.o.completeopt = 'menuone,noselect,popup'
@@ -29,6 +30,9 @@ vim.pack.add({
     'https://github.com/folke/tokyonight.nvim',
     'https://github.com/nvim-mini/mini.statusline',
     'https://github.com/nvim-mini/mini.pick',
+    'https://github.com/nvim-mini/mini.surround',
+    'https://github.com/nvim-mini/mini.pairs',
+    'https://github.com/nvim-mini/mini.hipatterns',
     'https://github.com/stevearc/oil.nvim',
     'https://github.com/neovim/nvim-lspconfig',
     'https://github.com/christoomey/vim-tmux-navigator',
@@ -38,9 +42,16 @@ vim.pack.add({ 'https://github.com/nvim-mini/mini.diff' }, { load = function() e
 require('tokyonight').setup({ transparent = true })
 vim.cmd.colorscheme('tokyonight-night')
 
+require('oil').setup()
 require('mini.statusline').setup()
 require('mini.pick').setup()
-require('oil').setup()
+require('mini.pairs').setup()
+require('mini.surround').setup()
+require('mini.hipatterns').setup({
+  highlighters = {
+    hex_color = require('mini.hipatterns').gen_highlighter.hex_color(),
+  },
+})
 
 -- git (mini.diff loads after the first file is drawn)
 vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufNewFile' }, {
@@ -105,7 +116,12 @@ vim.api.nvim_create_autocmd('LspAttach', {
 })
 
 -- keymaps
-map('n', '<leader>o', '<cmd>update<CR><cmd>source<CR>', { desc = 'Save and source file' })
+map('n', '<leader>o', function()
+    vim.cmd.update()
+    if vim.bo.filetype == 'lua' or vim.bo.filetype == 'vim' then
+        vim.cmd.source('%')
+    end
+end, { desc = 'Save and source file' })
 map('n', '<leader>w', '<cmd>write<CR>', { desc = 'Write' })
 map('n', '<leader>q', '<cmd>quit<CR>', { desc = 'Quit' })
 map('n', '<leader>e', '<cmd>Oil<CR>', { desc = 'File explorer' })

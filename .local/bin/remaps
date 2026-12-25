@@ -1,0 +1,23 @@
+#!/bin/sh
+
+# Keyboard and display settings, applied at startup by remapd
+# and again whenever a USB device is plugged in.
+
+# Turn off the X bell.
+xset -b
+
+# Key repeat: start after 200ms, then repeat 35 times per second.
+xset r rate 200 35
+
+# Set a warmer screen color temperature (4500K) to reduce blue light.
+xsct 4500
+
+# Make Caps Lock act as Super, and the Menu key as right Super.
+setxkbmap -option caps:super,altwin:menu_win
+
+# Make a tap of Super (Caps Lock) send Escape; holding it still acts as Super.
+# Kill any running xcape first so instances don't pile up.
+killall xcape 2>/dev/null ; xcape -e 'Super_L=Escape'
+
+# Turn Caps Lock off if it's on, since no key is mapped to it anymore.
+xset -q | grep -q "Caps Lock:\s*on" && xdotool key Caps_Lock

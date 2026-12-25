@@ -1,13 +1,9 @@
 #!/bin/sh
 
-# Display / Hardware
-xset -b
-xset r rate 200 35
-xsct 4500
-
 # set the background with the `setbg` script
 setbg &
 
+# load X resources (colors, fonts, etc.) from xresources
 xrdb ${XDG_CONFIG_HOME:-$HOME/.config}/x11/xresources & xrdbpid=$!
 
 # Start a program if not already running

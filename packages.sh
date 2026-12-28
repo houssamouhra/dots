@@ -260,6 +260,7 @@ install_pacman \
   yt-dlp \
   mpv \
   nsxiv \
+  mediainfo \
   cava \
   mpd \
   mpc \

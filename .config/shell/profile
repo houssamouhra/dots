@@ -3,8 +3,16 @@
 # Profile file, runs on login. Environmental variables are set here.
 export LANG="en_US.UTF-8"
 
-# add all directories in `~/.local/bin` to $path
-export PATH="$PATH:$(find -L ~/.local/bin -type d | paste -sd ':' -)"
+# add all directories in ~/.local/bin to PATH, skipping ones already there
+while IFS= read -r dir; do
+    case ":$PATH:" in
+        *":$dir:"*) ;;
+        *) PATH="$PATH:$dir" ;;
+    esac
+done <<EOF
+$(find -L "$HOME/.local/bin" -type d)
+EOF
+export PATH
 
 # Default editor and pager
 export EDITOR="nvim"

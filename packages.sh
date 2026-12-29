@@ -218,7 +218,6 @@ install_pacman \
   ripgrep \
   fzf \
   hyperfine \
-  lazygit \
   curl \
   bind \
   iproute2 \

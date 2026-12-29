@@ -1,0 +1,45 @@
+# shellcheck shell=bash
+# Personal shell helpers: tool integrations and small command-line utilities.
+
+# COLORS
+C_RED=$'\e[31m' C_GREEN=$'\e[32m' C_NC=$'\e[0m'
+
+# SSH AGENT / KEYCHAIN (run with ssh-on)
+_ssh_agent_lazy() {
+    if [[ -S $SSH_AUTH_SOCK ]] && ssh-add -l &>/dev/null; then
+        echo "${C_GREEN}SSH agent already active${C_NC}"
+        return 0
+    fi
+
+    command -v keychain >/dev/null || {
+        echo "${C_RED}keychain not found${C_NC}" >&2
+        return 1
+    }
+
+    eval "$(keychain --eval --quiet --nogui --timeout 480 "$HOME/.ssh/id_ed25519")" &&
+        echo "${C_GREEN}SSH agent started${C_NC}"
+}
+
+# FNM (loaded at the first prompt inside a Node project)
+_fnm_lazy_load() {
+    local last=$?
+    if [[ -z $_fnm_loaded && -f package.json ]] && command -v fnm >/dev/null; then
+        eval "$(fnm env --shell bash)" && _fnm_loaded=1
+    fi
+    return "$last"
+}
+
+case $PROMPT_COMMAND in
+    *_fnm_lazy_load*) ;;
+    *) PROMPT_COMMAND="_fnm_lazy_load${PROMPT_COMMAND:+; $PROMPT_COMMAND}" ;;
+esac
+
+# Manual activation
+fnm-on() {
+    command -v fnm >/dev/null || {
+        echo "${C_RED}fnm is required but not installed${C_NC}" >&2
+        return 1
+    }
+    eval "$(fnm env --shell bash)" && _fnm_loaded=1 &&
+        echo "${C_GREEN}Node activated${C_NC}"
+}

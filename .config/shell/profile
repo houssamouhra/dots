@@ -52,5 +52,10 @@ export GTK_THEME="Adwaita:dark"
 export XCURSOR_THEME="Bibata-Modern-Classic"
 export XCURSOR_SIZE=22
 
+# Login shells don't read ~/.bashrc on their own, so load it here (bash only).
+if [ -n "$BASH_VERSION" ] && [ -f "$HOME/.bashrc" ]; then
+    . "$HOME/.bashrc"
+fi
+
 # Start graphical server on user's current tty if not already running.
 [ "$(tty)" = "/dev/tty1" ] && ! pidof -s Xorg >/dev/null 2>&1 && exec startx "$XINITRC"

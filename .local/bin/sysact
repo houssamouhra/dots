@@ -27,7 +27,7 @@ case "$(printf "🔒 lock\n🚪 leave $WM\n♻ renew $WM\n🐻 hibernate\n🔃 r
 	"🚪 leave $WM") kill -TERM "$(wmpid)" ;;
 	"♻  renew $WM") kill -HUP "$(wmpid)" ;;
 	'🐻 hibernate') slock $ctl hibernate -i ;;
-	'💤 sleep') slock $ctl suspend -i ;;
+	'💤 sleep') $ctl suspend && slock;;
 	'🔃 reboot') $ctl reboot -i ;;
 	'🖥 shutdown') $ctl poweroff -i ;;
 	'📺 display off') xset dpms force off ;;

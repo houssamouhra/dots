@@ -39,7 +39,7 @@ git_branch() {
 }
 
 # Prompt
-PS1='\[\e[0;35m\]\w\[\e[0;33m\]$(git_branch)\[\e[0m\] \$ '
+PS1='\[\e[1;34m\]\w\[\e[0;33m\]$(git_branch)\[\e[0m\] \$ '
 
 # Load custom functions
 [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/bash/functions" ] &&

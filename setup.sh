@@ -10,6 +10,7 @@ DWM_REPO="git@github.com:houssamouhra/dwm.git"
 ST_REPO="git@github.com:houssamouhra/st.git"
 DMENU_REPO="git@github.com:houssamouhra/dmenu.git"
 DWMBLOCKS_REPO="git@github.com:houssamouhra/dwmblocks.git"
+SLOCK_REPO="git@github.com:houssamouhra/slock.git"
 
 # Colors
 if [ -t 1 ]; then
@@ -89,6 +90,7 @@ clone_repo dwm "$DWM_REPO"
 clone_repo st "$ST_REPO"
 clone_repo dmenu "$DMENU_REPO"
 clone_repo dwmblocks "$DWMBLOCKS_REPO"
+clone_repo slock "$SLOCK_REPO"
 
 # Build and install suckless software
 build_suckless() {
@@ -114,6 +116,7 @@ build_suckless dwm
 build_suckless st
 build_suckless dmenu
 build_suckless dwmblocks
+build_suckless slock
 
 # GNU Stow
 info "Stowing dotfiles..."

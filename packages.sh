@@ -5,9 +5,9 @@ set -eu
 # Configuration
 TMP_DIR=$(mktemp -d)
 
-# Set these before running the script.
+# XLibre signing key
 XLIBRE_KEY_URL="https://xlibre-artix.github.io/xlibre-artixlinux.asc"
-XLIBRE_KEY_ID="2AFFCD7B42ADD2E7"
+XLIBRE_KEY_FPR="AEF4CED426F70F7942FCB3D52AFFCD7B42ADD2E7"
 
 # Colors
 if [ -t 1 ]; then
@@ -57,7 +57,7 @@ if [ "$(id -u)" -eq 0 ]; then
   exit 1
 fi
 
-for cmd in sudo pacman curl git awk grep tar makepkg; do
+for cmd in sudo pacman gpg curl git awk grep tar makepkg; do
   if ! command -v "$cmd" >/dev/null 2>&1; then
     error "$cmd is required."
     exit 1
@@ -75,15 +75,23 @@ done
 configure_xlibre() {
   info "Importing XLibre signing key..."
 
-  curl -fsSL "$XLIBRE_KEY_URL" \
-    -o "$TMP_DIR/xlibre-artixlinux.asc"
-
-  sudo pacman-key --add "$TMP_DIR/xlibre-artixlinux.asc"
+  key_file="$TMP_DIR/xlibre-artixlinux.asc"
+  curl -fsSL "$XLIBRE_KEY_URL" -o "$key_file"
 
   info "Verifying XLibre signing key fingerprint..."
 
-  sudo pacman-key --finger "$XLIBRE_KEY_ID"
-  sudo pacman-key --lsign-key "$XLIBRE_KEY_ID"
+  # Fingerprints of every primary key in the file
+  actual=$(gpg --show-keys --with-colons "$key_file" |
+    awk -F: '$1 == "pub" { p = 1 } p && $1 == "fpr" { print $10; p = 0 }')
+
+  if [ "$actual" != "$XLIBRE_KEY_FPR" ]; then
+    error "XLibre key fingerprint mismatch: $actual"
+    exit 1
+  fi
+
+  sudo pacman-key --add "$key_file"
+  sudo pacman-key --finger "$XLIBRE_KEY_FPR"
+  sudo pacman-key --lsign-key "$XLIBRE_KEY_FPR"
 
   success "XLibre signing key imported."
 
@@ -230,8 +238,7 @@ install_pacman \
   lynx \
   git-delta \
   github-cli \
-  docker \
-  dust \
+  docker-openrc \
   jq \
   lf \
   keychain \
@@ -239,12 +246,10 @@ install_pacman \
   trash-cli \
   pgcli \
   atac \
-  duf \
   pass \
   fnm \
   uv \
   btop \
-  opencode \
   imagemagick \
   fastfetch \
   stow \
@@ -262,7 +267,6 @@ install_pacman \
   mediainfo \
   mpd \
   mpc \
-  playerctl \
   ncmpcpp \
   elogind-openrc \
   iwd-openrc \
@@ -281,7 +285,6 @@ install_pacman \
   bluez-openrc \
   bluez-utils \
   bluetui \
-  xdg-user-dirs \
   man-pages \
   man-db \
   7zip \
@@ -291,28 +294,11 @@ install_pacman \
   exfatprogs \
   ntfs-3g \
   telegram-desktop \
-  libnotify \
-  pkgconf \
-  imlib2 \
-  libx11 \
-  libxft \
-  libxinerama \
-  libxrender \
-  libxext \
+  xorg-xinput \
   xorg-xinit \
-  xorg-xauth \
-  xorg-xrandr \
   xorg-xset \
-  xorg-xprop \
-  xorg-xrdb \
-  xorg-xmodmap \
-  xorg-setxkbmap \
-  xorg-xkbcomp \
+  libnotify \
   xclip \
-  xsel \
-  xdotool \
-  xautolock \
-  autorandr \
   xwallpaper \
   xcolor \
   xcompmgr \

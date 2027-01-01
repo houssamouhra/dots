@@ -159,9 +159,9 @@ _prompt_precmd() {
 	local st=$?   # must stay the first statement: captures the last exit status
 
 	if (( st )); then
-		CMD_STATUS='%F{red}➜%f'
+		CMD_STATUS='%F{red}❯%f'
 	else
-		CMD_STATUS='%F{magenta}➜%f'
+		CMD_STATUS='%F{magenta}❯%f'
 	fi
 
 	# Command duration

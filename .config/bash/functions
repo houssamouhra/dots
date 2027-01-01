@@ -2,7 +2,8 @@
 # Personal shell helpers: tool integrations and small command-line utilities.
 
 # COLORS
-C_RED=$'\e[31m' C_GREEN=$'\e[32m' C_NC=$'\e[0m'
+C_RED=$'\e[31m' C_GREEN=$'\e[32m' C_YELLOW=$'\e[0;33m'
+C_BLUE=$'\e[1;34m' C_NC=$'\e[0m'
 
 # SSH AGENT / KEYCHAIN (run with ssh-on)
 _ssh_agent_lazy() {
@@ -42,4 +43,16 @@ fnm-on() {
     }
     eval "$(fnm env --shell bash)" && _fnm_loaded=1 &&
         echo "${C_GREEN}Node activated${C_NC}"
+}
+
+# Remove orphaned packages
+pacorphans() {
+    local orphans
+    orphans=$(pacman -Qdtq)
+    if [[ -n $orphans ]]; then
+        echo "${C_RED}Orphaned packages found:${C_NC}"
+        sudo pacman -Rns $orphans
+    else
+        echo "${C_GREEN}No orphans to remove.${C_NC}"
+    fi
 }

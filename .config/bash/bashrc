@@ -1,46 +1,49 @@
 # Only run the rest of this file in interactive sessions
-case $- in
-    *i*) ;;
-    *) return ;;
-esac
+[[ $- != *i* ]] && return
 
-# History
+# Shell options and history
+shopt -s histappend checkwinsize dirspell
 HISTSIZE=100000
 HISTFILESIZE=120000
 HISTCONTROL=ignoreboth:erasedups
-
-shopt -s histappend
-shopt -s checkwinsize
-shopt -s dirspell
-
 PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+
+# Key binding: Up/Down search history
+bind '"\e[A": history-search-backward'
+bind '"\e[B": history-search-forward'
+
+# FZF
+if command -v fzf >/dev/null; then
+    [[ -f /usr/share/fzf/key-bindings.bash ]] && . /usr/share/fzf/key-bindings.bash
+fi
+
+# Load custom functions
+[[ -f ${XDG_CONFIG_HOME:-$HOME/.config}/bash/functions ]] &&
+    . "${XDG_CONFIG_HOME:-$HOME/.config}/bash/functions"
+
+# Git branch
+git_branch() {
+    local branch
+    branch=$(git symbolic-ref --short HEAD 2>/dev/null ||
+             git rev-parse --short HEAD 2>/dev/null)
+    [[ -n $branch ]] && echo " ($branch)"
+}
 
 # Aliases
 alias ls='ls --color=auto'
 alias ll='ls -l'
 alias la='ls -A'
 alias cp='cp -i'
-alias vim='nvim'
-alias path='echo "$PATH" | tr : "\n"'
 alias grep='grep --color=auto'
-alias fonts='fc-list : family | sort -u'
-alias pacclean='sudo paccache -rk3'
-alias pacorphans='sudo pacman -Rns $(pacman -Qdtq) 2>/dev/null || echo "No orphans to remove."'
-alias update='paru -Syu'
+alias vim='nvim'
+alias lf='lfub'
 alias gs='git status -s'
 alias ds='git diff --staged'
+alias path='echo "$PATH" | tr : "\n"'
+alias fonts='fc-list : family | sort -u'
+alias pacclean='sudo paccache -rk3'
+alias update='paru -Syu'
 alias ssh-on='_ssh_agent_lazy'
 
-# Git branch
-git_branch() {
-	local branch
-	branch=$(git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null)
-	[[ -n $branch ]] && echo " ($branch)"
-}
-
 # Prompt
-PS1='\[\e[1;34m\]\w\[\e[0;33m\]$(git_branch)\[\e[0m\] \$ '
-
-# Load custom functions
-[ -f "${XDG_CONFIG_HOME:-$HOME/.config}/bash/functions" ] &&
-    . "${XDG_CONFIG_HOME:-$HOME/.config}/bash/functions"
+PS1='\[${C_BLUE}\]\w\[${C_YELLOW}\]$(git_branch)\[${C_NC}\] \$ '

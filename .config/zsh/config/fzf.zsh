@@ -5,7 +5,6 @@
 # OPTIONS
 # Unified preview: directories -> tree, files -> bat
 FZF_PREVIEW="--preview '$XDG_CONFIG_HOME/fzf/preview {}'"
-export FZF_DEFAULT_OPTS_FILE="$XDG_CONFIG_HOME/fzf/config"
 
 # Ctrl+T: multi-select, Ctrl+O opens the selection in $EDITOR
 export FZF_CTRL_T_OPTS="$FZF_PREVIEW \

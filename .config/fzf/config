@@ -1,4 +1,4 @@
---prompt="➜ "
+--prompt="❯ "
 --highlight-line
 --layout=reverse
 --info=inline-right
@@ -6,6 +6,8 @@
 --multi
 --cycle
 --bind change:first
+--bind=tab:down
+--bind=shift-tab:up
 --tiebreak=index
 --bind=ctrl-space:toggle
 --color=bg+:#283457

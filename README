@@ -1,7 +1,18 @@
 dots
 ====
 
-Personal dotfiles for my Artix Linux.
-A minimal, keyboard-driven XLibre setup with dwm, st, zsh and Neovim.
+Personal dotfiles for my Artix Linux (OpenRC)
+A minimal, keyboard-driven XLibre setup with dwm, st, neovim and zsh.
 
 Managed with GNU Stow and organized around the XDG Base Directory specification.
+
+
+Install
+-------
+
+  git clone https://github.com/houssamouhra/dots.git
+  cd dots
+  ./packages.sh    # XLibre repo, system update and packages
+  ./setup.sh       # suckless builds and dotfiles
+
+Run both as a regular user, and read them first: they change system files.

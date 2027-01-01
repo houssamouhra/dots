@@ -6,11 +6,11 @@ set -eu
 DOTS_DIR=$(CDPATH= cd "$(dirname "$0")" && pwd)
 SUCKLESS_DIR="$HOME/.suckless"
 
-DWM_REPO="git@github.com:houssamouhra/dwm.git"
-ST_REPO="git@github.com:houssamouhra/st.git"
-DMENU_REPO="git@github.com:houssamouhra/dmenu.git"
-DWMBLOCKS_REPO="git@github.com:houssamouhra/dwmblocks.git"
-SLOCK_REPO="git@github.com:houssamouhra/slock.git"
+DWM_REPO="https://github.com/houssamouhra/dwm.git"
+ST_REPO="https://github.com/houssamouhra/st.git"
+DMENU_REPO="https://github.com/houssamouhra/dmenu.git"
+DWMBLOCKS_REPO="https://github.com/houssamouhra/dwmblocks.git"
+SLOCK_REPO="https://github.com/houssamouhra/slock.git"
 
 # Colors
 if [ -t 1 ]; then
@@ -150,7 +150,7 @@ printf "${GREEN}========================================${NC}\n"
 printf "\n"
 info "Completed:"
 printf "  - Cloned suckless repositories\n"
-printf "  - Built and installed dwm, dwmblocks, st and dmenu\n"
+printf "  - Built and installed dwm, dwmblocks, st, dmenu and slock\n"
 printf "  - Stowed dotfiles via GNU Stow\n"
 
 printf "\n"
@@ -158,13 +158,13 @@ info "Suckless repositories:"
 printf "  %s\n" "$SUCKLESS_DIR/dwm"
 printf "  %s\n" "$SUCKLESS_DIR/st"
 printf "  %s\n" "$SUCKLESS_DIR/dmenu"
-printf "  %s\n" "$SUCKLESS_DIR/dwmblock"
+printf "  %s\n" "$SUCKLESS_DIR/dwmblocks"
+printf "  %s\n" "$SUCKLESS_DIR/slock"
 
 printf "\n"
 warn "Review your OpenRC services and enable the ones you need."
 printf "  sudo rc-service bluetoothd start\n"
 printf "  sudo rc-service elogind start\n"
-printf "  sudo rc-service connmand start\n"
 printf "  sudo rc-service dbus start\n"
 printf "  sudo rc-service iwd start\n"
 

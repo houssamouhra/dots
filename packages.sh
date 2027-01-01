@@ -260,7 +260,6 @@ install_pacman \
   mpv \
   nsxiv \
   mediainfo \
-  cava \
   mpd \
   mpc \
   playerctl \
@@ -275,7 +274,7 @@ install_pacman \
   ueberzug \
   zathura \
   zathura-pdf-mupdf \
-  ttf-jetbrains-mono-nerd \
+  ttf-iosevka-nerd \
   ttf-libertinus \
   noto-fonts \
   noto-fonts-emoji \

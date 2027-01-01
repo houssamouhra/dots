@@ -34,6 +34,7 @@ export CARGO_HOME="$XDG_DATA_HOME/cargo"
 export GOPATH="$XDG_DATA_HOME/go"
 export UV_TOOL_DIR="$XDG_DATA_HOME/uv-tools"
 export UV_CACHE_DIR="$XDG_CACHE_HOME/uv-user"
+export FZF_DEFAULT_OPTS_FILE="$XDG_CONFIG_HOME/fzf/config"
 export ATAC_CONFIG_DIR="$XDG_CONFIG_HOME/atac"
 export ATAC_THEME="$ATAC_CONFIG_DIR/themes/postman_theme.toml"
 export ATAC_KEY_BINDINGS="$ATAC_CONFIG_DIR/key_binds/vim_key_bindings.toml"
@@ -52,7 +53,7 @@ export GTK_THEME="Adwaita:dark"
 export XCURSOR_THEME="Bibata-Modern-Classic"
 export XCURSOR_SIZE=22
 
-# Login shells don't read ~/.bashrc on their own, so load it here (bash only).
+# Bash login shells don't load ~/.bashrc automatically.
 if [ -n "$BASH_VERSION" ] && [ -f "$HOME/.bashrc" ]; then
     . "$HOME/.bashrc"
 fi

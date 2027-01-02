@@ -243,7 +243,6 @@ install_pacman \
   lf \
   keychain \
   tealdeer \
-  trash-cli \
   pgcli \
   atac \
   pass \

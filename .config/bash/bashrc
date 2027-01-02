@@ -31,8 +31,8 @@ git_branch() {
 
 # Aliases
 alias ls='ls --color=auto'
-alias ll='ls -l'
-alias la='ls -A'
+alias ll='ls -lh --group-directories-first'
+alias la='ls -lAh --group-directories-first'
 alias cp='cp -i'
 alias grep='grep --color=auto'
 alias vim='nvim'

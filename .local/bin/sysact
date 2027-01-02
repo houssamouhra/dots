@@ -25,9 +25,9 @@ lock(){
 case "$(printf "🔒 lock\n🚪 leave $WM\n♻ renew $WM\n🐻 hibernate\n🔃 reboot\n🖥 shutdown\n💤 sleep\n📺 display off" | dmenu -i -p 'Action: ')" in
 	'🔒 lock') lock ;;
 	"🚪 leave $WM") kill -TERM "$(wmpid)" ;;
-	"♻  renew $WM") kill -HUP "$(wmpid)" ;;
+	"♻ renew $WM") kill -HUP "$(wmpid)" ;;
 	'🐻 hibernate') slock $ctl hibernate -i ;;
-	'💤 sleep') $ctl suspend && slock;;
+	'💤 sleep') $ctl suspend -i && slock ;;
 	'🔃 reboot') $ctl reboot -i ;;
 	'🖥 shutdown') $ctl poweroff -i ;;
 	'📺 display off') xset dpms force off ;;

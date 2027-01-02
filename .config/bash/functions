@@ -5,20 +5,13 @@
 C_RED=$'\e[31m' C_GREEN=$'\e[32m' C_YELLOW=$'\e[0;33m'
 C_BLUE=$'\e[1;34m' C_NC=$'\e[0m'
 
-# SSH AGENT / KEYCHAIN (run with ssh-on)
+# SSH AGENT (run with ssh-on)
 _ssh_agent_lazy() {
-    if [[ -S $SSH_AUTH_SOCK ]] && ssh-add -l &>/dev/null; then
-        echo "${C_GREEN}SSH agent already active${C_NC}"
-        return 0
+    if ssh-add -l &>/dev/null; then
+        echo "${C_GREEN}SSH key already loaded${C_NC}"
+    else
+        ssh-add -t 8h "$HOME/.ssh/id_ed25519"
     fi
-
-    command -v keychain >/dev/null || {
-        echo "${C_RED}keychain not found${C_NC}" >&2
-        return 1
-    }
-
-    eval "$(keychain --eval --quiet --nogui --timeout 480 "$HOME/.ssh/id_ed25519")" &&
-        echo "${C_GREEN}SSH agent started${C_NC}"
 }
 
 # FNM (loaded at the first prompt inside a Node project)

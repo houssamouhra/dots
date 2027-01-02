@@ -345,6 +345,7 @@ install_aur \
   tmux-plugin-manager \
   lazysql \
   mycli \
+  crabseek-bin \
   xsct \
   nb \
   mpv-uosc \
